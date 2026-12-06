@@ -15,4 +15,4 @@ Ce choix présente plusieurs avantages :
 - Chacun peut mieux suivre les actions de son personnage.
 - La visibilité du jeu est meilleure, même lorsque les joueurs sont éloignés.
 
-Le mode LAN est donc le choix le plus adapté à notre jeu coopératif à deux joueurs.
+Le mode LAN est donc le choix le plus adapté à notre jeu coopératif à deux joueurs. 

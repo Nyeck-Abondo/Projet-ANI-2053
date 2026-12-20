@@ -74,8 +74,9 @@ namespace world {
         uint32 seed = 0;
 
         public:
-        Tree(TreeConfig& cfg) : mConfig(cfg) {}
+        Tree(const TreeConfig& cfg, uint32 graine = 0) : mConfig(cfg), seed(graine) {}
         
+        uint32 NodeCount() const;
         // methodes de croissance
         math::NkVec2f ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand);
         NKENTSEU_INLINE bool ShouldSplit(uint32 node, uint32 level);
@@ -88,6 +89,12 @@ namespace world {
         
         //contruciton
         void Build(const math::NkVec2f& base);
+        
+        //getters
+        void SetSeed(uint32 s) { seed = s; }
+        uint32 GetSeed() const { return seed; }
+        const NkVector<Branch>& Branches() const { return mBranches; }
+        const NkVector<Leaf>&   Leaves()   const { return mLeaves; }
     };
 
 }

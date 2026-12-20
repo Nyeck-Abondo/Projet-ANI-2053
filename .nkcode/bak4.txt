@@ -1,33 +1,72 @@
-#pragma once
+# Prerequisites
+*.d
 
-#include "NKMath/NKMath.h"
-#include "NKContainers/Sequential/NkVector.h"
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
 
-namespace world {
+# Precompiled Headers
+*.gch
+*.pch
 
-    using namespace nkentseu;
+# Linker files
+*.ilk
 
-    //helper de rotation
-    inline math::NkVec2f Rotate(const math::NkVec2f& v, float32 a) {
-        const float32 c = math::NkCos(a);
-        const float32 s = math::NkSin(a);
-        return math::NkVec2f(c * v.x - s * v.y,
-        s * v.x + c * v.y);
-    }
+# Debugger Files
+*.pdb
 
-    //Echafaudage pour la construction de l'Arbre
-    struct ScafoldNode {
-        math::NkVec2f direction;
-        float32 lengh;
-        uint32 index;
-        math::NkVec2f Vec() const { return direction * lengh; }
-    };
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+*.so.*
 
-    struct ScafoldBranch {
-        NkVector<ScafoldNode> nodes;
-    };
+# Fortran module files
+*.mod
+*.smod
 
-    struct ScafoldTree {
-        NkVector<ScafoldBranch> scfBranches;
-    };
-}
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Build directories
+[Bb]uild/
+[Bb]uild-*/
+cmake-build-*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# vcpkg
+vcpkg_installed/
+
+# debug information files
+*.dwo
+
+# test output & cache
+Testing/
+.cache/
+# le kit
+NKCanvas
+Kits
+.nkcode/

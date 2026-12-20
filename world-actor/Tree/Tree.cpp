@@ -2,6 +2,14 @@
 
 namespace world {
 
+    uint32 Tree::NodeCount() const {
+        uint32 total = 0;
+        for (uint32 i = 0; i < (uint32)mBranches.Size(); ++i) {
+            total += (uint32)mBranches[i].nodes.Size();
+        }
+        return total;
+    }
+
     math::NkVec2f Tree::ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand) {
         //deviation random
         float32 deviation = rand.Centre(mConfig.deviation);
@@ -10,10 +18,11 @@ namespace world {
         float32 l = newLengh > 1e-3f ? newLengh : 1.e-3f;
         float32 force = 1 /l;
         math::NkVec2f result = rotation + mConfig.attraction * force;
-        result.Normalize();
-        math::NkVec2f null = {0.f, 0.f};
-        if (result.x > 1.e-6f && result.x < 1.e-3f && result.y > 1.e-6 && result.y < 1.e-3f)
+        float32 len2 = result.Len();
+        if (len2 < 1e-12f) {
             return rotation;
+        }
+        result.Normalize();
         return result;
     }
 
@@ -28,8 +37,9 @@ namespace world {
         ScafoldNode scfn = sfBranch.nodes.Back();
 
         //la branche est termine quand elle devient trop fines
-        if (current.width <= mConfig.thresholdWidth)
+        if (current.width <= mConfig.thresholdWidth) {
             return r;
+        }
 
         // sinon on lance la creation d4un nouveau Segment
         float32 nlengh = scfn.lengh * mConfig.lenghRatio;
@@ -59,8 +69,9 @@ namespace world {
             float32 childWidth = nWidth * mConfig.widthSplitRatio;
             if (childWidth > mConfig.thresholdWidth) {
                 float32 angle = mConfig.angleSplit + rand.Centre(mConfig.variationSplit);
-                if (rand.Proba(0.5f))
-                angle = -angle;
+                if (rand.Proba(0.5f)) {
+                    angle = -angle;
+                }
 
                 r.split = true;
                 r.root = NodeId{indexB, nId};
@@ -76,12 +87,13 @@ namespace world {
     }
 
     bool Tree::TreeGrowth(ScafoldTree& scfTree, Alea& rand) {
-        uint32 before = mBranches.Size();
-        if (before >= mConfig.maxNode)
-        return false;
+        uint32 before = NodeCount();
+        if (before >= mConfig.maxNode) {
+            return false;
+        }
 
         NkVector<GrowthResult> child;
-        uint32 nBranche = mBranches.Size();
+        uint32 nBranche = (uint32)mBranches.Size();
         for (int i = 0; i < nBranche; i++) {
             GrowthResult r = BranchGrowth(scfTree.scfBranches[i], mBranches[i], i, rand);
             if (r.split)
@@ -111,10 +123,11 @@ namespace world {
 
         for (int i = 0; i < mBranches.Size(); i++) {
             Branch& br = mBranches[i];
-            if (br.level < mConfig.minLevel)
-            continue;
-            uint32 id = br.nodes.Size() - 1;
-            uint32 recul = 0;
+            if (br.level < mConfig.minLevel) {
+                continue;
+            }
+            int32 id = br.nodes.Size() - 1;
+            int32 recul = 0;
 
             for (int i = 0; i < mConfig.leavesAverage; i++) {
                 id -= recul;
@@ -124,7 +137,7 @@ namespace world {
                 float32 angle = rand.Entre(0.f, DEUX_PI);
 
                 Leaf l;
-                l.anchor = NodeId{(uint32)i, id};
+                l.anchor = NodeId{(uint32)i, (uint32)id};
                 l.restDir =  math::NkVec2f(math::NkCos(angle), math::NkSin(angle));
                 l.size = 1.f + mConfig.sizeVariation * (float32)i / (float32)mConfig.leavesAverage;
                 l.teinte = rand.Unite();

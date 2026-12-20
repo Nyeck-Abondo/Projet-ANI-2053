@@ -1,12 +1,9 @@
 nksession/2
-active 8
+active 0
 ui 0 1
-F 14 26 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Projet-ANI-2053.jenga
-F 83 8 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
-F 9 62 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Random.h
+F 96 68 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
 F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/PhysicTree.h
 F 10 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Growth.h
-F 10 29 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
-F 1647 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKMath/NkVec.h
-F 70 4 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/.gitignore
-F 13 4 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Scene/.gitignore
+F 24 27 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
+F 69 8 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/.gitignore
+F 31 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Scene/SceneManager/SceneManager.h

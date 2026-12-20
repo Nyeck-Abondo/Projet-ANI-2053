@@ -5,23 +5,8 @@
 // =============================================================================
 
 #include "NKCore/NkTypes.h"
+#include"NKContainers/String/NkString.h"
 
-#if defined(__has_include)
-#	if __has_include("NKContainers/NkString.h")
-#		include "NKContainers/NkString.h"
-#		define NK_SCENE_HAS_NKSTRING 1
-#	elif __has_include("NKCore/NkString.h")
-#		include "NKCore/NkString.h"
-#		define NK_SCENE_HAS_NKSTRING 1
-#	endif
-#endif
-
-#if !defined(NK_SCENE_HAS_NKSTRING)
-#	include <string>
-namespace nkentseu {
-	using NkString = std::string;
-}
-#endif
 
 namespace nkentseu {
 

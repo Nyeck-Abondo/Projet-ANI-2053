@@ -56,7 +56,7 @@ namespace nkentseu {
 			virtual void ALaSortie(GestionnaireScenes &gestionnaire) = 0;
 
 			/// Appelé lorsqu'une scène est empilée par-dessus.
-			virtual void EnPause(GestionnaireScenes &gestionnaire);
+			virtual void EnPause();
 
 			/// Appelé lorsque la scène redevient active au sommet de la pile.
 			virtual void ALaReprise(GestionnaireScenes &gestionnaire);

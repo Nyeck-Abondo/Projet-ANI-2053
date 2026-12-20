@@ -12,8 +12,7 @@ namespace nkentseu {
 		: mIdentifiant(identifiant), mNom(nom), mEstActive(false) {
 	}
 
-	void Scene::EnPause(GestionnaireScenes &gestionnaire) {
-		
+	void Scene::EnPause() {
 		mEstActive = false;
 	}
 

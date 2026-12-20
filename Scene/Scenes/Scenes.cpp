@@ -1,83 +1,42 @@
-#pragma once
 // =============================================================================
-// SceneManager.h — Gestionnaire de navigation entre les scènes du jeu
-// Projet : AN2-J11 — Les mangues du voisin (mode multijoueur LAN)
+// Scenes.cpp — Implémentation de la classe abstraite Scene
+// Projet : AN2-J11 — Les mangues du voisin
 // =============================================================================
 
-#include "NKCore/NkTypes.h"
 #include "Scene/Scenes/Scenes.h"
-#include <memory>
-#include <unordered_map>
-#include <vector>
+#include "Scene/SceneManager/SceneManager.h"
 
 namespace nkentseu {
 
-	/// Choix effectués par les joueurs dans les menus (configuré pour le LAN).
-	struct EtatSelectionMenu {
-			ModeReseau modeReseau = ModeReseau::LAN;          // Mode LAN sur machines dédiées
-			bool estHoteLAN = false;                          // Vrai si cette machine héberge la partie LAN
-			NkString adresseHoteLAN;                          // Adresse IP / identifiant de l'hôte LAN
-			int32 identifiantPersonnageChoisi = -1;            // Personnage sélectionné
-			RoleJoueur roleChoisi = RoleJoueur::Aucun;         // Rôle sélectionné (lanceur, attrapeur, guetteur)
-			int32 difficulteChoisie = 1;                       // Difficulté choisie
-			int32 identifiantNiveauChoisi = 1;                 // Niveau sélectionné
-			uint32 objectifManguesMures = 10;                  // Mangues mûres à réunir dans le sac
-	};
+	Scene::Scene(IdentifiantScene identifiant, const NkString &nom)
+		: mIdentifiant(identifiant), mNom(nom), mEstActive(false) {
+	}
 
-	/// Gère l'enregistrement et la pile de navigation des scènes.
-	class GestionnaireScenes {
-		public:
-			GestionnaireScenes() = default;
-			~GestionnaireScenes();
+	void Scene::EnPause(GestionnaireScenes &gestionnaire) {
+		(void)gestionnaire;
+		mEstActive = false;
+	}
 
-			GestionnaireScenes(const GestionnaireScenes &) = delete;
-			GestionnaireScenes &operator=(const GestionnaireScenes &) = delete;
+	void Scene::ALaReprise(GestionnaireScenes &gestionnaire) {
+		(void)gestionnaire;
+		mEstActive = true;
+	}
 
-			/// Enregistre une scène disponible.
-			bool EnregistrerScene(std::unique_ptr<Scene> scene);
+	IdentifiantScene Scene::ObtenirIdentifiant() const noexcept {
+		return mIdentifiant;
+	}
 
-			/// Désenregistre une scène par son identifiant.
-			bool DesenregistrerScene(IdentifiantScene identifiant);
+	const NkString &Scene::ObtenirNom() const noexcept {
+		return mNom;
+	}
 
-			/// Remplace la scène courante par une autre scène.
-			bool ChangerScene(IdentifiantScene identifiant);
+	bool Scene::EstActive() const noexcept {
+		return mEstActive;
+	}
 
-			/// Empile une scène par-dessus la scène courante.
-			bool EmpilerScene(IdentifiantScene identifiant);
-
-			/// Retire la scène au sommet de la pile.
-			bool DepilerScene();
-
-			/// Vide la pile de scènes.
-			void ViderScenes();
-
-			/// Met à jour la scène active.
-			void MettreAJour(float32 deltaTemps);
-
-			/// Affiche les scènes de la pile.
-			void Afficher();
-
-			Scene *ObtenirSceneCourante() const noexcept;
-			bool PossedeScene(IdentifiantScene identifiant) const noexcept;
-			uint32 ObtenirNombreScenes() const noexcept;
-
-			EtatSelectionMenu &ObtenirEtatSelection() noexcept;
-			const EtatSelectionMenu &ObtenirEtatSelection() const noexcept;
-
-			void DefinirEstHoteLAN(bool estHote) noexcept;
-			void DefinirAdresseHoteLAN(const NkString &adresse);
-			void DefinirPersonnageChoisi(int32 identifiantPersonnage) noexcept;
-			void DefinirRoleChoisi(RoleJoueur role) noexcept;
-			void DefinirDifficulteChoisie(int32 difficulte) noexcept;
-			void DefinirNiveauChoisi(int32 identifiantNiveau) noexcept;
-
-		private:
-			Scene *TrouverScene(IdentifiantScene identifiant) const noexcept;
-			void ActiverSceneSommet();
-
-			std::unordered_map<int32, std::unique_ptr<Scene>> mRegistre; // Scènes enregistrées
-			std::vector<Scene *> mPileScenes;                              // Pile active des scènes
-			EtatSelectionMenu mEtatSelection;                              // Choix menus et paramètres LAN
-	};
+	void Scene::DefinirActive(bool active) noexcept {
+		mEstActive = active;
+	}
 
 } // namespace nkentseu
+

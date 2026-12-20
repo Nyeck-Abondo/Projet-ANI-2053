@@ -4,6 +4,7 @@
 // =============================================================================
 
 #include "Scene/SceneManager/SceneManager.h"
+#include <utility>
 
 namespace nkentseu {
 
@@ -97,11 +98,9 @@ namespace nkentseu {
 
 		Scene *sommet = mPileScenes.back();
 		mPileScenes.pop_back();
-		if (sommet) {
-			if (sommet->EstActive()) {
-				sommet->ALaSortie(*this);
-				sommet->DefinirActive(false);
-			}
+		if (sommet && sommet->EstActive()) {
+			sommet->ALaSortie(*this);
+			sommet->DefinirActive(false);
 		}
 
 		ActiverSceneSommet();

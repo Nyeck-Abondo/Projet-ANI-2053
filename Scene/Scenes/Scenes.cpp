@@ -13,7 +13,7 @@ namespace nkentseu {
 	}
 
 	void Scene::EnPause(GestionnaireScenes &gestionnaire) {
-		(void)gestionnaire;
+		
 		mEstActive = false;
 	}
 

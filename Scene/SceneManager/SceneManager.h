@@ -20,7 +20,7 @@ namespace nkentseu {
 			int32 identifiantPersonnageChoisi = -1;            // Personnage sélectionné
 			RoleJoueur roleChoisi = RoleJoueur::Aucun;         // Rôle sélectionné (lanceur, attrapeur, guetteur)
 			int32 difficulteChoisie = 1;                       // Difficulté choisie
-			int32 identifiantNiveauChoisi = 1;                 // Niveau sélectionné
+			int32 identifiantNiveauChoisi = 1;                // Niveau sélectionné
 			uint32 objectifManguesMures = 10;                  // Mangues mûres à réunir dans le sac
 	};
 

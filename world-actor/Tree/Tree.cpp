@@ -115,7 +115,7 @@ namespace world {
             scfTree.scfBranches.PushBack(sb); 
         }
 
-        return mBranches.Size() - 1 > before;
+        return NodeCount() > before;
     }
 
     void Tree::SetLeaves(Alea& rand) {
@@ -129,17 +129,18 @@ namespace world {
             int32 id = br.nodes.Size() - 1;
             int32 recul = 0;
 
-            for (int i = 0; i < mConfig.leavesAverage; i++) {
+            for (int j = 0; j < mConfig.leavesAverage; j++) {
                 id -= recul;
-                recul = i + 1;
-                if (id < 0)
-                break;
+                recul = j + 1;
+                if (id < 0) {
+                    break;
+                }
                 float32 angle = rand.Entre(0.f, DEUX_PI);
 
                 Leaf l;
                 l.anchor = NodeId{(uint32)i, (uint32)id};
                 l.restDir =  math::NkVec2f(math::NkCos(angle), math::NkSin(angle));
-                l.size = 1.f + mConfig.sizeVariation * (float32)i / (float32)mConfig.leavesAverage;
+                l.size = 1.f + mConfig.sizeVariation * (float32)j / (float32)mConfig.leavesAverage;
                 l.teinte = rand.Unite();
                 l.rappel = rand.Entre(1.f, 4.f);
                 l.thresholdCouple = 0.4f + rand.Unite();

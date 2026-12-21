@@ -11,7 +11,7 @@ with project ("Scene"):
     cppcompiler("clang++")
     cppdialect("c++17")
     language("c++")
-    includedirs(".")
+    includedirs(["Scenes", "SceneManager"])
     files(["./**.cpp"])
     usenkcanvas()
 

@@ -4,7 +4,8 @@ msvc	0
 project	Scene
 dir	E:\All Github\Github\NV 2\Projet-ANI-2053\Scene
 std	c++17
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Scene
+inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Scene\Scenes
+inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Scene\SceneManager
 inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKCanvas\include
 project	World-actor
 dir	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor

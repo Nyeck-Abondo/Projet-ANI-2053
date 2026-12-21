@@ -1,6 +1,9 @@
 #pragma once
 
 #include "NKMath/NKMath.h"
+#include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
+#include "NKCanvas/Renderer/Resources/NkTexture.h"
+#include "NKCanvas/Renderer/Core/NkVertexArray.h"
 #include "Growth.h"
 #include "Random.h"
 
@@ -50,7 +53,7 @@ namespace world {
         float32 thresholdWidth = 0.02f;
 
         //configuration des feuilles par branches
-        uint32 leavesAverage = 15;
+        uint32 leavesAverage = 20;
         uint32 minLevel = 1;
         float32 sizeVariation = 0.5f;
         float32 minRappel = 1.f;
@@ -72,13 +75,20 @@ namespace world {
         NkVector<Leaf> mLeaves;
         TreeConfig mConfig;
         uint32 seed = 0;
+        
+        //Rendu
+        renderer::NkRenderer2D& mTarget;
+        renderer::NkTexture mleafTex;
+        NkVector<renderer::NkVertexArray> mBranchVertex;
+        NkVector<renderer::NkVertexArray> mLeafVertex;
 
         public:
-        Tree(const TreeConfig& cfg, uint32 graine = 0) : mConfig(cfg), seed(graine) {}
+        Tree(const TreeConfig& cfg, renderer::NkRenderer2D& rd, uint32 graine = 0)
+            : mConfig(cfg), seed(graine), mTarget(rd) {}
 
         uint32 NodeCount() const;
         // methodes de croissance
-        math::NkVec2f ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand);
+        NKENTSEU_INLINE math::NkVec2f ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand);
         NKENTSEU_INLINE bool ShouldSplit(uint32 node, uint32 level);
         NKENTSEU_INLINE GrowthResult BranchGrowth(ScafoldBranch& sfBranch, Branch& b, uint32 indexB, Alea& rand);
         NKENTSEU_INLINE bool TreeGrowth(ScafoldTree& scfTree, Alea& rand);
@@ -89,12 +99,16 @@ namespace world {
 
         //contruciton
         void Build(const math::NkVec2f& base);
+        //Rendu de l'Arbre
+        void GenerateRenderData();
 
-        //getters
+        // setters
         void SetSeed(uint32 s) { seed = s; }
+        
+        //getters
         uint32 GetSeed() const { return seed; }
-        const NkVector<Branch>& Branches() const { return mBranches; }
-        const NkVector<Leaf>&   Leaves()   const { return mLeaves; }
+        const NkVector<Branch>& GetAllBranches() const { return mBranches; }
+        const NkVector<Leaf>&   GetAllLeaves()   const { return mLeaves; }
     };
 
 }

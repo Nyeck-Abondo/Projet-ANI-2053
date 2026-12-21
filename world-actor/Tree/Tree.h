@@ -51,6 +51,7 @@ namespace world {
         uint32 maxNode = 20000;
         math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
         float32 thresholdWidth = 0.02f;
+        math::NkColor branchColor = {107, 64, 9};
 
         //configuration des feuilles par branches
         uint32 leavesAverage = 20;
@@ -58,6 +59,8 @@ namespace world {
         float32 sizeVariation = 0.5f;
         float32 minRappel = 1.f;
         float32 maxRappel = 4.f;
+        math::NkVec2f leafSize = {30.f, 30.f};
+        math::NkColor leafColor = {34, 177, 76};
     };
 
     //resultat de la croissance
@@ -101,6 +104,8 @@ namespace world {
         void Build(const math::NkVec2f& base);
         //Rendu de l'Arbre
         void GenerateRenderData();
+        void DrawTreeBody(renderer::NkRenderStates& st);
+        void DrawTreeLeaves(renderer::NkRenderStates& st);
 
         // setters
         void SetSeed(uint32 s) { seed = s; }

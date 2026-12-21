@@ -197,5 +197,58 @@ namespace world {
         SetLeaves(leavesRand);
     }
 
-
+    //===========================================
+    //    PHASE 2 : RENDU DE L'Arbre
+    //===========================================
+    void Tree::GenerateRenderData() {
+        // RENDU DES BRANCHES
+        mBranchVertex.Clear();
+        for (const auto& b : mBranches) {
+            const uint32 nbNode = b.nodes.Size() - 1;
+            mBranchVertex.EmplaceBack(renderer::NkPrimitiveType::NK_TRIANGLE_STRIP, nbNode * 2);
+            for (uint32 i = 0; i < nbNode; i++) {
+                // recuperation du noeud courant et de son Suivant
+                const Node& n = b.nodes[i];
+                const Node& next = b.nodes[i + 1];
+                //vecteur direction entre les deux noeuds
+                math::NkVec2f dir = next.pos - n.pos;
+                float32 width = n.width * 0.5f;
+                math::NkVec2f normal = dir.Normalized().Normal() * width;
+                //Vertex
+                math::NkVec2f pos = n.pos + normal;
+                math::NkColor c = mConfig.branchColor;
+                mBranchVertex[2 * i].Append({pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+                pos = n.pos - normal;
+                mBranchVertex[2 * i + 1].Append({pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+            }
+        }
+        
+        //RENDU DES FEUILLES
+        uint64 i = 0;
+        mLeafVertex.Resize(4 * mLeaves.Size());
+        for (auto& l : mLeaves) {
+            //retrouve le point d'attache de la FEUILLE
+            Branch b = mBranches[l.anchor.branch];
+            Node attach = b.nodes[l.anchor.node];
+            math::NkVec2f leafDir = l.restDir.Normalized();
+            math::NkVec2f dir = leafDir * l.size * mConfig.leafSize.height;
+            math::NkVec2f nrmDir = leafDir.Normal() * l.size * mConfig.leafSize.width * 0.5f;
+            
+            // creation des points du QUAD TEXTURE
+            math::NkVec2f p1 = attach.pos + nrmDir;
+            math::NkVec2f p2 = attach.pos + nrmDir + dir;
+            math::NkVec2f p3 = attach.pos - nrmDir;
+            math::NkVec2f p4 = attach.pos - nrmDir + dir;
+            //couleur
+            math::NkColor c = mConfig.leafColor;
+            //Remplissage des vertices dans le tableau
+            mLeafVertex[i].Append({p1.x, p1.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+            mLeafVertex[i].Append({p2.x, p2.y, 1024, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+            mLeafVertex[i].Append({p3.x, p3.y, 0, 1024, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+            mLeafVertex[i].Append({p4.x, p4.y, 1024, 1024, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+            
+            ++i;
+        }
+    }
+    
 }

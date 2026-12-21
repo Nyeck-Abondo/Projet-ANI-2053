@@ -4,6 +4,7 @@
 // =============================================================================
 
 #include "Scene/SceneManager/SceneManager.h"
+
 #include <utility>
 
 namespace nkentseu {
@@ -77,7 +78,7 @@ namespace nkentseu {
 				return true;
 			}
 			if (courante && courante->EstActive()) {
-				courante->EnPause(*this);
+				courante->EnPause();
 			}
 		}
 

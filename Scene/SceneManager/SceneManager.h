@@ -6,6 +6,9 @@
 
 #include "NKCore/NkTypes.h"
 #include "Scene/Scenes/Scenes.h"
+#include"NKContainers/Associative/NkUnorderedMap.h"
+#include"NkVector.h"
+#include"NkUniquePtr.h"
 #include <memory>
 #include <unordered_map>
 #include <vector>

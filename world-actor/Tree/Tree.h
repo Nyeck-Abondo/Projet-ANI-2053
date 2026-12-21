@@ -35,19 +35,19 @@ namespace world {
     };
 
     struct TreeConfig {
-        float32 trunkWidth;
-        float32 widthRatio;
-        float32 widthSplitRatio;
-        float32 trunkLengh;
-        float32 lenghRatio;
-        float32 angleSplit;
-        float32 deviation;
-        float32 variationSplit;
+        float32 trunkWidth = 0.25f;
+        float32 widthRatio = 0.93f;
+        float32 widthSplitRatio = 0.7f;
+        float32 trunkLengh = 0.6f;
+        float32 lenghRatio = 0.92f;
+        float32 angleSplit = 0.6f;
+        float32 deviation = 0.3f;
+        float32 variationSplit = 0.3f;
         uint32 setpBetweenSplits = 5;
-        uint32 maxLevel;
-        uint32 maxNode;
-        math::NkVec2f attraction;
-        float32 thresholdWidth = 0.8f;
+        uint32 maxLevel = 4;
+        uint32 maxNode = 20000;
+        math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
+        float32 thresholdWidth = 0.02f;
 
         //configuration des feuilles par branches
         uint32 leavesAverage = 15;
@@ -75,21 +75,21 @@ namespace world {
 
         public:
         Tree(const TreeConfig& cfg, uint32 graine = 0) : mConfig(cfg), seed(graine) {}
-        
+
         uint32 NodeCount() const;
         // methodes de croissance
         math::NkVec2f ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand);
         NKENTSEU_INLINE bool ShouldSplit(uint32 node, uint32 level);
         NKENTSEU_INLINE GrowthResult BranchGrowth(ScafoldBranch& sfBranch, Branch& b, uint32 indexB, Alea& rand);
         NKENTSEU_INLINE bool TreeGrowth(ScafoldTree& scfTree, Alea& rand);
-        
+
         //traitement geometrique des feuilles
         void SetLeaves(Alea& rand);
         void LeavesOnBranch(uint32 branch, NkVector<uint32>& leavesId);
-        
+
         //contruciton
         void Build(const math::NkVec2f& base);
-        
+
         //getters
         void SetSeed(uint32 s) { seed = s; }
         uint32 GetSeed() const { return seed; }

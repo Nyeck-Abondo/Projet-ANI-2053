@@ -35,27 +35,27 @@ namespace world {
     };
 
     struct TreeConfig {
-        float32 trunkWidth;
-        float32 widthRatio;
-        float32 widthSplitRatio;
-        float32 trunkLengh;
-        float32 lenghRatio;
-        float32 angleSplit;
-        float32 deviation;
-        float32 variationSplit;
-        uint32 setpBetweenSplits = 5;
-        uint32 maxLevel;
-        uint32 maxNode;
-        math::NkVec2f attraction;
-        float32 thresholdWidth = 0.8f;
+            float32 trunkWidth = 0.25f;
+            float32 widthRatio = 0.93f;
+            float32 widthSplitRatio = 0.7f;
+            float32 trunkLengh = 0.6f;
+            float32 lenghRatio = 0.92f;
+            float32 angleSplit = 0.6f;
+            float32 deviation = 0.3f;
+            float32 variationSplit = 0.3f;
+            uint32 setpBetweenSplits = 5;
+            uint32 maxLevel = 4;
+            uint32 maxNode = 20000;
+            math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
+            float32 thresholdWidth = 0.02f;
 
-        //configuration des feuilles par branches
-        uint32 leavesAverage = 15;
-        uint32 minLevel = 1;
-        float32 sizeVariation = 0.5f;
-        float32 minRappel = 1.f;
-        float32 maxRappel = 4.f;
-    };
+            //configuration des feuilles par branches
+            uint32 leavesAverage = 15;
+            uint32 minLevel = 1;
+            float32 sizeVariation = 0.5f;
+            float32 minRappel = 1.f;
+            float32 maxRappel = 4.f;
+        };
 
     //resultat de la croissance
     struct GrowthResult {

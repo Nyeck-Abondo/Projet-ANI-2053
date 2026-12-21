@@ -6,9 +6,9 @@
 
 #include "NKCore/NkTypes.h"
 #include "Scene/Scenes/Scenes.h"
-#include <memory>
-#include <unordered_map>
-#include <vector>
+#include "NKContainers/Associative/NkUnorderedMap.h"
+#include "NKContainers/Sequential/NkVector.h"
+#include "NKMemory/NkUniquePtr.h"
 
 namespace nkentseu {
 
@@ -20,7 +20,7 @@ namespace nkentseu {
 			int32 identifiantPersonnageChoisi = -1;            // Personnage sélectionné
 			RoleJoueur roleChoisi = RoleJoueur::Aucun;         // Rôle sélectionné (lanceur, attrapeur, guetteur)
 			int32 difficulteChoisie = 1;                       // Difficulté choisie
-			int32 identifiantNiveauChoisi = 1;                 // Niveau sélectionné
+			int32 identifiantNiveauChoisi = 1;                // Niveau sélectionné
 			uint32 objectifManguesMures = 10;                  // Mangues mûres à réunir dans le sac
 	};
 
@@ -34,7 +34,7 @@ namespace nkentseu {
 			GestionnaireScenes &operator=(const GestionnaireScenes &) = delete;
 
 			/// Enregistre une scène disponible.
-			bool EnregistrerScene(std::unique_ptr<Scene> scene);
+			bool EnregistrerScene(memory::NkUniquePtr<Scene> scene);
 
 			/// Désenregistre une scène par son identifiant.
 			bool DesenregistrerScene(IdentifiantScene identifiant);
@@ -75,9 +75,9 @@ namespace nkentseu {
 			Scene *TrouverScene(IdentifiantScene identifiant) const noexcept;
 			void ActiverSceneSommet();
 
-			std::unordered_map<int32, std::unique_ptr<Scene>> mRegistre; // Scènes enregistrées
-			std::vector<Scene *> mPileScenes;                              // Pile active des scènes
-			EtatSelectionMenu mEtatSelection;                              // Choix menus et paramètres LAN
+			NkUnorderedMap<int32, memory::NkUniquePtr<Scene>> mRegistre; // Scènes enregistrées
+			NkVector<Scene *> mPileScenes;                                // Pile active des scènes
+			EtatSelectionMenu mEtatSelection;                                // Choix menus et paramètres LAN
 	};
 
 } // namespace nkentseu

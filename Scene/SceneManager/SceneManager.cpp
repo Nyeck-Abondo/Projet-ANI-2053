@@ -11,39 +11,39 @@ namespace nkentseu {
 		ViderScenes();
 	}
 
-	bool GestionnaireScenes::EnregistrerScene(std::unique_ptr<Scene> scene) {
+	bool GestionnaireScenes::EnregistrerScene(memory::NkUniquePtr<Scene> scene) {
 		if (!scene) {
 			return false;
 		}
 		const int32 cle = static_cast<int32>(scene->ObtenirIdentifiant());
-		if (mRegistre.find(cle) != mRegistre.end()) {
+		if (mRegistre.Find(cle) != nullptr) {
 			return false;
 		}
-		mRegistre.emplace(cle, std::move(scene));
+		mRegistre.Insert(cle, traits::NkMove(scene));
 		return true;
 	}
 
 	bool GestionnaireScenes::DesenregistrerScene(IdentifiantScene identifiant) {
 		const int32 cle = static_cast<int32>(identifiant);
-		auto it = mRegistre.find(cle);
-		if (it == mRegistre.end()) {
+		memory::NkUniquePtr<Scene> *entree = mRegistre.Find(cle);
+		if (!entree) {
 			return false;
 		}
 
-		Scene *cible = it->second.get();
-		for (auto itPile = mPileScenes.begin(); itPile != mPileScenes.end();) {
-			if (*itPile == cible) {
+		Scene *cible = entree->Get();
+		for (usize i = 0; i < mPileScenes.Size();) {
+			if (mPileScenes[i] == cible) {
 				if (cible->EstActive()) {
 					cible->ALaSortie(*this);
 					cible->DefinirActive(false);
 				}
-				itPile = mPileScenes.erase(itPile);
+				mPileScenes.Erase(mPileScenes.Begin() + i);
 			} else {
-				++itPile;
+				++i;
 			}
 		}
 
-		mRegistre.erase(it);
+		mRegistre.Erase(cle);
 		ActiverSceneSommet();
 		return true;
 	}
@@ -55,9 +55,9 @@ namespace nkentseu {
 		}
 
 		ViderScenes();
-		mPileScenes.push_back(prochaineScene);
+		mPileScenes.PushBack(prochaineScene);
 		if (!prochaineScene->AuDemarrage(*this)) {
-			mPileScenes.pop_back();
+			mPileScenes.PopBack();
 			return false;
 		}
 		prochaineScene->DefinirActive(true);
@@ -70,19 +70,19 @@ namespace nkentseu {
 			return false;
 		}
 
-		if (!mPileScenes.empty()) {
-			Scene *courante = mPileScenes.back();
+		if (!mPileScenes.Empty()) {
+			Scene *courante = mPileScenes.Back();
 			if (courante == prochaineScene) {
 				return true;
 			}
 			if (courante && courante->EstActive()) {
-				courante->EnPause(*this);
+				courante->EnPause();
 			}
 		}
 
-		mPileScenes.push_back(prochaineScene);
+		mPileScenes.PushBack(prochaineScene);
 		if (!prochaineScene->AuDemarrage(*this)) {
-			mPileScenes.pop_back();
+			mPileScenes.PopBack();
 			ActiverSceneSommet();
 			return false;
 		}
@@ -91,17 +91,15 @@ namespace nkentseu {
 	}
 
 	bool GestionnaireScenes::DepilerScene() {
-		if (mPileScenes.empty()) {
+		if (mPileScenes.Empty()) {
 			return false;
 		}
 
-		Scene *sommet = mPileScenes.back();
-		mPileScenes.pop_back();
-		if (sommet) {
-			if (sommet->EstActive()) {
-				sommet->ALaSortie(*this);
-				sommet->DefinirActive(false);
-			}
+		Scene *sommet = mPileScenes.Back();
+		mPileScenes.PopBack();
+		if (sommet && sommet->EstActive()) {
+			sommet->ALaSortie(*this);
+			sommet->DefinirActive(false);
 		}
 
 		ActiverSceneSommet();
@@ -109,9 +107,9 @@ namespace nkentseu {
 	}
 
 	void GestionnaireScenes::ViderScenes() {
-		while (!mPileScenes.empty()) {
-			Scene *sommet = mPileScenes.back();
-			mPileScenes.pop_back();
+		while (!mPileScenes.Empty()) {
+			Scene *sommet = mPileScenes.Back();
+			mPileScenes.PopBack();
 			if (sommet && sommet->EstActive()) {
 				sommet->ALaSortie(*this);
 				sommet->DefinirActive(false);
@@ -120,10 +118,10 @@ namespace nkentseu {
 	}
 
 	void GestionnaireScenes::MettreAJour(float32 deltaTemps) {
-		if (mPileScenes.empty()) {
+		if (mPileScenes.Empty()) {
 			return;
 		}
-		Scene *courante = mPileScenes.back();
+		Scene *courante = mPileScenes.Back();
 		if (courante && courante->EstActive()) {
 			courante->MettreAJour(*this, deltaTemps);
 		}
@@ -138,10 +136,10 @@ namespace nkentseu {
 	}
 
 	Scene *GestionnaireScenes::ObtenirSceneCourante() const noexcept {
-		if (mPileScenes.empty()) {
+		if (mPileScenes.Empty()) {
 			return nullptr;
 		}
-		return mPileScenes.back();
+		return mPileScenes.Back();
 	}
 
 	bool GestionnaireScenes::PossedeScene(IdentifiantScene identifiant) const noexcept {
@@ -149,7 +147,7 @@ namespace nkentseu {
 	}
 
 	uint32 GestionnaireScenes::ObtenirNombreScenes() const noexcept {
-		return static_cast<uint32>(mPileScenes.size());
+		return static_cast<uint32>(mPileScenes.Size());
 	}
 
 	EtatSelectionMenu &GestionnaireScenes::ObtenirEtatSelection() noexcept {
@@ -188,18 +186,18 @@ namespace nkentseu {
 
 	Scene *GestionnaireScenes::TrouverScene(IdentifiantScene identifiant) const noexcept {
 		const int32 cle = static_cast<int32>(identifiant);
-		auto it = mRegistre.find(cle);
-		if (it == mRegistre.end()) {
+		const memory::NkUniquePtr<Scene> *entree = mRegistre.Find(cle);
+		if (!entree) {
 			return nullptr;
 		}
-		return it->second.get();
+		return entree->Get();
 	}
 
 	void GestionnaireScenes::ActiverSceneSommet() {
-		if (mPileScenes.empty()) {
+		if (mPileScenes.Empty()) {
 			return;
 		}
-		Scene *sommet = mPileScenes.back();
+		Scene *sommet = mPileScenes.Back();
 		if (sommet && !sommet->EstActive()) {
 			sommet->ALaReprise(*this);
 		}

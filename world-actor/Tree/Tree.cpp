@@ -131,7 +131,7 @@ namespace world {
 
             for (int j = 0; j < mConfig.leavesAverage; j++) {
                 id -= recul;
-                recul = j + 1;
+                recul = 1;
                 if (id < 0) {
                     break;
                 }
@@ -200,7 +200,7 @@ namespace world {
     //===========================================
     //    PHASE 2 : RENDU DE L'Arbre
     //===========================================
-    void Tree::GenerateRenderData() {
+    void Tree::GenerateRenderData(Alea& rand) {
         // RENDU DES BRANCHES
         mBranchVertex.Clear();
         for (const auto& b : mBranches) {
@@ -243,12 +243,14 @@ namespace world {
             const math::NkVec2f p2 = attach.pos + nrmDir + dir;
             const math::NkVec2f p3 = attach.pos - nrmDir;
             const math::NkVec2f p4 = attach.pos - nrmDir + dir;
-
-            const math::NkColor col = mConfig.leafColor;
-            const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin};
-            const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin};
-            const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax};
-            const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax};
+            
+            uint8 factor = (168 * rand.Entre(80.f, 0.f));
+            math::NkColor col = rand.Entre(80.f, 81.f) == 80.05f ?  mConfig.leafColor : math::NkColor{19, 97, 42, 255};
+            
+            const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
+            const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
+            const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
+            const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
 
             const uint32 o = 6 * k;
             mLeafVertex[o + 0] = q1;  mLeafVertex[o + 1] = q2;  mLeafVertex[o + 2] = q3;

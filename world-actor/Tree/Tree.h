@@ -31,7 +31,7 @@ namespace world {
         NodeId anchor;
         math::NkVec2f restDir;
         float32 size = 1.f;
-        float32 teinte = 0.f;
+        float32 teinte = 1.5f;
         float32 rappel = 1.f;
         float32 cut = 1.f;
         float32 thresholdCouple;
@@ -41,12 +41,12 @@ namespace world {
         float32 trunkWidth = 0.55f;
         float32 widthRatio = 0.93f;
         float32 widthSplitRatio = 0.7f;
-        float32 trunkLengh = 0.6f;
+        float32 trunkLengh = 0.8f;
         float32 lenghRatio = 0.92f;
         float32 angleSplit = 0.8f;
         float32 deviation = 0.3f;
         float32 variationSplit = 0.3f;
-        uint32 setpBetweenSplits = 5;
+        uint32 setpBetweenSplits = 3;
         uint32 maxLevel = 7;
         uint32 maxNode = 20000;
         math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
@@ -54,12 +54,12 @@ namespace world {
         math::NkColor branchColor = {107, 64, 9};
 
         //configuration des feuilles par branches
-        uint32 leavesAverage = 20;
+        uint32 leavesAverage = 40;
         uint32 minLevel = 1;
         float32 sizeVariation = 0.5f;
         float32 minRappel = 1.f;
         float32 maxRappel = 4.f;
-        math::NkVec2f leafSize = {0.12f, 0.12f};
+        math::NkVec2f leafSize = {0.17f, 0.32f};
         math::NkColor leafColor = {34, 177, 76};
     };
 
@@ -106,11 +106,11 @@ namespace world {
         //contruciton
         void Build(const math::NkVec2f& base);
         //Rendu de l'Arbre
-        void GenerateRenderData();
+        void GenerateRenderData(Alea& rand);
         void DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
         void DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
-        bool LoadAsset(renderer::NkRenderTarget& rd) {
-            leafImg.LoadFromFile("../../ressources/leaf.png");
+        bool LoadAsset(renderer::NkRenderTarget& rd, const char* path) {
+            leafImg.LoadFromFile(path);
             if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
                 return true;
             }

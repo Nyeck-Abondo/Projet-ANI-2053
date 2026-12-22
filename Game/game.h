@@ -11,11 +11,11 @@ namespace game {
         private:
         renderer::NkCanvasSplash mSplah;
         world::Tree mArbre;
-        world::Alea rand;
+        world::Alea mRand;
 
         public:
 
-        MissionMangue(): mArbre(10) {
+        MissionMangue(): mArbre(-1) {
             Config().height        =    1080;
             Config().width         =    1920;
             Config().resizable     =    false;

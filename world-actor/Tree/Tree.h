@@ -4,6 +4,7 @@
 #include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
 #include "NKCanvas/Renderer/Resources/NkTexture.h"
 #include "NKCanvas/Renderer/Core/NkVertexArray.h"
+#include "NKPhysics/NKPhysics.h"
 #include "Growth.h"
 #include "Random.h"
 
@@ -25,6 +26,7 @@ namespace world {
         uint32 level = 0;
         bool hasParent = false;
         NodeId parentNode;
+        physics::NkCorpsP2D body;
     };
 
     struct Leaf {
@@ -85,6 +87,9 @@ namespace world {
         renderer::NkVertexArray mLeafVertex;
         NkImage leafImg;
         bool texLoadedOnce;
+        
+        //physiques
+        physics::NkParticules2D mParts2D;
 
         public:
         Tree (uint32 graine = 0)
@@ -117,6 +122,15 @@ namespace world {
             return false;
         }
 
+        //Physique de l'Arbre
+        /**
+         * Initialise la liste des NkCorpsP2D et NkParticule2D pour leurs
+         * donner une position initiale considere comme position de repos
+         * Elle se lance après la première construction géométrique de l'arbre
+         */
+         void InitializePhysicComponents();
+         
+         
         // setters
         void SetSeed(uint32 s) { seed = s; }
         void SetConfig(TreeConfig& cfg) { mConfig = cfg; }

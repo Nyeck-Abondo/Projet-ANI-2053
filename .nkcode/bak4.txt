@@ -4,6 +4,7 @@
 #include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
 #include "NKCanvas/Renderer/Resources/NkTexture.h"
 #include "NKCanvas/Renderer/Core/NkVertexArray.h"
+#include "NKPhysics/NKPhysics.h"
 #include "Growth.h"
 #include "Random.h"
 
@@ -25,6 +26,7 @@ namespace world {
         uint32 level = 0;
         bool hasParent = false;
         NodeId parentNode;
+        physic
     };
 
     struct Leaf {
@@ -46,7 +48,7 @@ namespace world {
         float32 angleSplit = 0.8f;
         float32 deviation = 0.3f;
         float32 variationSplit = 0.3f;
-        uint32 setpBetweenSplits = 4;
+        uint32 setpBetweenSplits = 3;
         uint32 maxLevel = 7;
         uint32 maxNode = 20000;
         math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);

@@ -244,13 +244,13 @@ namespace world {
             const math::NkVec2f p3 = attach.pos - nrmDir;
             const math::NkVec2f p4 = attach.pos - nrmDir + dir;
             
-            uint8 factor = (168 * rand.Entre(80.f, 0.f));
+            uint8 factor = rand.Entre(97.f, 140.f);
             math::NkColor col = rand.Entre(80.f, 81.f) == 80.05f ?  mConfig.leafColor : math::NkColor{19, 97, 42, 255};
             
-            const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
-            const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
-            const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
-            const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
+            const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
+            const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
+            const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
+            const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
 
             const uint32 o = 6 * k;
             mLeafVertex[o + 0] = q1;  mLeafVertex[o + 1] = q2;  mLeafVertex[o + 2] = q3;
@@ -268,6 +268,28 @@ namespace world {
     void Tree::DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st) {
         st.texture = &mleafTex;
         rd.Draw(mLeafVertex, st);
+    }
+    
+    //======================================================
+    //PHASE 3 : PHYSIQUE DE L'ARBRE
+    //======================================================
+    
+    void Tree::InitializePhysicComponents() {
+        //pour chaque branches geometriques on cree une branche physique
+        for (uint32 i = 0; i < mBranches.Size(); i++) {
+            mParts2D.NouveauCorps(physics::NkMateriauP2D::NK_CORDE);
+            uint32 corpsId = mParts2D.corps[i].id;
+            const Branch& b = mBranches[i];
+            for (uint32 j = 0; j < b.nodes.Size(); j++) {
+                math::NkVec2f pos = b.nodes[j].pos;
+                mParts2D.AjouterParticule(corpsId, pos, b.nodes[j].width / 2);
+                
+                if ((j + 1) < b.nodes.Size()) {
+                    math::NkVec2f nextPos = b.nodes[j + 1].pos;
+                    mParts2D.AjouterParticule(corpsId, nextPos, b.nodes[j + 1].width / 2);
+                }
+            }
+        }
     }
     
 }

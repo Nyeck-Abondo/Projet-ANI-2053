@@ -204,12 +204,13 @@ namespace world {
         // RENDU DES BRANCHES
         mBranchVertex.Clear();
         for (const auto& b : mBranches) {
-            const uint32 nbNode = b.nodes.Size() - 1;
+            const uint32 nbNode = b.nodes.Size();
             mBranchVertex.EmplaceBack(renderer::NkPrimitiveType::NK_TRIANGLE_STRIP, nbNode * 2);
             for (uint32 i = 0; i < nbNode; i++) {
+                renderer::NkVertexArray& va = mBranchVertex.Back();
                 // recuperation du noeud courant et de son Suivant
-                const Node& n = b.nodes[i];
-                const Node& next = b.nodes[i + 1];
+                const Node& n = b.nodes[i > 0 ? i - 1 : i];
+                const Node& next = b.nodes[i + 1 < nbNode ? i + 1 : i];
                 //vecteur direction entre les deux noeuds
                 math::NkVec2f dir = next.pos - n.pos;
                 float32 width = n.width * 0.5f;
@@ -217,38 +218,54 @@ namespace world {
                 //Vertex
                 math::NkVec2f pos = n.pos + normal;
                 math::NkColor c = mConfig.branchColor;
-                mBranchVertex[2 * i].Append({pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+                va[2 * i] = {pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a};
                 pos = n.pos - normal;
-                mBranchVertex[2 * i + 1].Append({pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
+                va[2 * i + 1] = {pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a};
             }
         }
         
         //RENDU DES FEUILLES
         uint64 i = 0;
-        mLeafVertex.Resize(4 * mLeaves.Size());
-        for (auto& l : mLeaves) {
-            //retrouve le point d'attache de la FEUILLE
-            Branch b = mBranches[l.anchor.branch];
-            Node attach = b.nodes[l.anchor.node];
-            math::NkVec2f leafDir = l.restDir.Normalized();
-            math::NkVec2f dir = leafDir * l.size * mConfig.leafSize.height;
-            math::NkVec2f nrmDir = leafDir.Normal() * l.size * mConfig.leafSize.width * 0.5f;
-            
-            // creation des points du QUAD TEXTURE
-            math::NkVec2f p1 = attach.pos + nrmDir;
-            math::NkVec2f p2 = attach.pos + nrmDir + dir;
-            math::NkVec2f p3 = attach.pos - nrmDir;
-            math::NkVec2f p4 = attach.pos - nrmDir + dir;
-            //couleur
-            math::NkColor c = mConfig.leafColor;
-            //Remplissage des vertices dans le tableau
-            mLeafVertex[i].Append({p1.x, p1.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
-            mLeafVertex[i].Append({p2.x, p2.y, 1024, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
-            mLeafVertex[i].Append({p3.x, p3.y, 0, 1024, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
-            mLeafVertex[i].Append({p4.x, p4.y, 1024, 1024, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a});
-            
-            ++i;
+        mLeafVertex.SetPrimitiveType(renderer::NkPrimitiveType::NK_TRIANGLES);
+        mLeafVertex.Clear();
+        mLeafVertex.Resize(6 * (uint32)mLeaves.Size());
+
+        const float32 vMin = 0.33f, vMax = 0.67f;
+        uint32 k = 0;
+        for (const Leaf& l : mLeaves) {
+            const Branch& b = mBranches[l.anchor.branch];
+            const Node& attach = b.nodes[l.anchor.node];
+            const math::NkVec2f leafDir = l.restDir.Normalized();
+            const math::NkVec2f dir    = leafDir * l.size * mConfig.leafSize.height;
+            const math::NkVec2f nrmDir = leafDir.Normal() * l.size * mConfig.leafSize.width * 0.5f;
+
+            const math::NkVec2f p1 = attach.pos + nrmDir;
+            const math::NkVec2f p2 = attach.pos + nrmDir + dir;
+            const math::NkVec2f p3 = attach.pos - nrmDir;
+            const math::NkVec2f p4 = attach.pos - nrmDir + dir;
+
+            const math::NkColor col = mConfig.leafColor;
+            const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin};
+            const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin};
+            const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax};
+            const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax};
+
+            const uint32 o = 6 * k;
+            mLeafVertex[o + 0] = q1;  mLeafVertex[o + 1] = q2;  mLeafVertex[o + 2] = q3;
+            mLeafVertex[o + 3] = q2;  mLeafVertex[o + 4] = q4;  mLeafVertex[o + 5] = q3;
+            ++k;
         }
+    }
+    
+    void Tree::DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st) {
+        for (auto& b : mBranchVertex) {
+            rd.Draw(b, st);
+        }
+    }
+    
+    void Tree::DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st) {
+        st.texture = &mleafTex;
+        rd.Draw(mLeafVertex, st);
     }
     
 }

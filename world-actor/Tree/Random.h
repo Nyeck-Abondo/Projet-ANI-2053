@@ -1,4 +1,6 @@
-#include "NkContainers/Sequential/NkVector.h"
+#pragma once
+
+#include "NKContainers/Sequential/NkVector.h"
 
 namespace world {
     

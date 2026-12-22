@@ -1,18 +1,15 @@
 # jcdb/1  Jenga Compilation DataBase
 compiler	C:/Users/emile/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/x86_64-w64-mingw32-clang++.exe
 msvc	0
-project	Scene
-dir	E:\All Github\Github\NV 2\Projet-ANI-2053\Scene
-std	c++17
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Scene\Scenes
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Scene\SceneManager
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKCanvas\include
 project	World-actor
 dir	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor
 std	c++17
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor\T
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor\r
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor\e
-inc	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor\e
+inc	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor\Tree
+inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKCanvas\include
+inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKPhysics\include
+project	Game
+dir	E:\All Github\Github\NV 2\Projet-ANI-2053\Game
+std	c++17
+inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Game
 inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKCanvas\include
 inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKPhysics\include

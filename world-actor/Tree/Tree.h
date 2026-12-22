@@ -38,16 +38,16 @@ namespace world {
     };
 
     struct TreeConfig {
-        float32 trunkWidth = 0.25f;
+        float32 trunkWidth = 0.55f;
         float32 widthRatio = 0.93f;
         float32 widthSplitRatio = 0.7f;
         float32 trunkLengh = 0.6f;
         float32 lenghRatio = 0.92f;
-        float32 angleSplit = 0.6f;
+        float32 angleSplit = 0.8f;
         float32 deviation = 0.3f;
         float32 variationSplit = 0.3f;
         uint32 setpBetweenSplits = 5;
-        uint32 maxLevel = 4;
+        uint32 maxLevel = 7;
         uint32 maxNode = 20000;
         math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
         float32 thresholdWidth = 0.02f;
@@ -59,7 +59,7 @@ namespace world {
         float32 sizeVariation = 0.5f;
         float32 minRappel = 1.f;
         float32 maxRappel = 4.f;
-        math::NkVec2f leafSize = {30.f, 30.f};
+        math::NkVec2f leafSize = {0.12f, 0.12f};
         math::NkColor leafColor = {34, 177, 76};
     };
 
@@ -78,16 +78,19 @@ namespace world {
         NkVector<Leaf> mLeaves;
         TreeConfig mConfig;
         uint32 seed = 0;
-        
+
         //Rendu
-        renderer::NkRenderer2D& mTarget;
         renderer::NkTexture mleafTex;
         NkVector<renderer::NkVertexArray> mBranchVertex;
-        NkVector<renderer::NkVertexArray> mLeafVertex;
+        renderer::NkVertexArray mLeafVertex;
+        NkImage leafImg;
+        bool texLoadedOnce;
 
         public:
-        Tree(const TreeConfig& cfg, renderer::NkRenderer2D& rd, uint32 graine = 0)
-            : mConfig(cfg), seed(graine), mTarget(rd) {}
+        Tree (uint32 graine = 0)
+        : seed(graine) {
+            texLoadedOnce = false;
+        }
 
         uint32 NodeCount() const;
         // methodes de croissance
@@ -104,12 +107,20 @@ namespace world {
         void Build(const math::NkVec2f& base);
         //Rendu de l'Arbre
         void GenerateRenderData();
-        void DrawTreeBody(renderer::NkRenderStates& st);
-        void DrawTreeLeaves(renderer::NkRenderStates& st);
+        void DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
+        void DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
+        bool LoadAsset(renderer::NkRenderTarget& rd) {
+            leafImg.LoadFromFile("../../ressources/leaf.png");
+            if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
+                return true;
+            }
+            return false;
+        }
 
         // setters
         void SetSeed(uint32 s) { seed = s; }
-        
+        void SetConfig(TreeConfig& cfg) { mConfig = cfg; }
+
         //getters
         uint32 GetSeed() const { return seed; }
         const NkVector<Branch>& GetAllBranches() const { return mBranches; }

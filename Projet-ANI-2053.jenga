@@ -13,7 +13,6 @@ with workspace("Projet-ANI-2053"):
         TargetArch.X86_64,
     ])
     useconfig("Kits/NKPhysics/NKPhysics.jenga")
-    useconfig("Kits/NKNetwork/NKNetwork.jenga")
     useconfig("Kits/NKCanvas/NKCanvas.jenga")
     startproject("Game")
     

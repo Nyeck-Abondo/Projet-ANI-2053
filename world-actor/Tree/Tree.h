@@ -50,10 +50,12 @@ namespace world {
         float32 variationSplit = 0.3f;
         uint32 setpBetweenSplits = 3;
         uint32 maxLevel = 7;
-        uint32 maxNode = 20000;
+        uint32 maxNode = 1000;
         math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
         float32 thresholdWidth = 0.02f;
         math::NkColor branchColor = {107, 64, 9};
+        float32 restStiffness = 60.f;      // raideur de rappel au niveau du tronc (1/s²)
+        float32 restLevelRatio = 0.4f;
 
         //configuration des feuilles par branches
         uint32 leavesAverage = 40;
@@ -87,9 +89,11 @@ namespace world {
         renderer::NkVertexArray mLeafVertex;
         NkImage leafImg;
         bool texLoadedOnce;
-        
+
         //physiques
         physics::NkParticules2D mParts2D;
+        NkVector<math::NkVec2f> mRestCentre;
+        NkVector<float32> mRestK;
 
         public:
         Tree (uint32 graine = 0)
@@ -124,13 +128,13 @@ namespace world {
 
         //Physique de l'Arbre
         /**
-         * Initialise la liste des NkCorpsP2D et NkParticule2D pour leurs
-         * donner une position initiale considere comme position de repos
-         * Elle se lance après la première construction géométrique de l'arbre
-         */
-         void InitializePhysicComponents();
-         
-         
+        * Initialise la liste des NkCorpsP2D et NkParticule2D pour leurs
+        * donner une position initiale considere comme position de repos
+        * Elle se lance après la première construction géométrique de l'arbre
+        */
+        void InitializePhysicComponents();
+        void UpdateGeomtrie(float32 dt);
+
         // setters
         void SetSeed(uint32 s) { seed = s; }
         void SetConfig(TreeConfig& cfg) { mConfig = cfg; }

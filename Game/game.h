@@ -3,6 +3,8 @@
 #include "../world-actor/Tree/Tree.h"
 #include "NKCanvas/App/NkCanvasGuiApp.h"
 #include "NKCanvas/App/NkCanvasSplash.h"
+#include "NKThreading/NkThreadPool.h"
+#include "NKThreading/NkThread.h"
 
 namespace game {
     using namespace::nkentseu;
@@ -12,6 +14,8 @@ namespace game {
         renderer::NkCanvasSplash mSplah;
         world::Tree mArbre;
         world::Alea mRand;
+        threading::NkThread mPhysicThread;
+        threading::NkThread mRenderThread;
 
         public:
 

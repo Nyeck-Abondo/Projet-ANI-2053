@@ -223,7 +223,7 @@ namespace world {
                 va[2 * i + 1] = {pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a};
             }
         }
-        
+
         //RENDU DES FEUILLES
         uint64 i = 0;
         mLeafVertex.SetPrimitiveType(renderer::NkPrimitiveType::NK_TRIANGLES);
@@ -243,10 +243,10 @@ namespace world {
             const math::NkVec2f p2 = attach.pos + nrmDir + dir;
             const math::NkVec2f p3 = attach.pos - nrmDir;
             const math::NkVec2f p4 = attach.pos - nrmDir + dir;
-            
+
             uint8 factor = rand.Entre(97.f, 140.f);
             math::NkColor col = rand.Entre(80.f, 81.f) == 80.05f ?  mConfig.leafColor : math::NkColor{19, 97, 42, 255};
-            
+
             const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
             const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
             const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
@@ -258,38 +258,74 @@ namespace world {
             ++k;
         }
     }
-    
+
     void Tree::DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st) {
         for (auto& b : mBranchVertex) {
             rd.Draw(b, st);
         }
     }
-    
+
     void Tree::DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st) {
         st.texture = &mleafTex;
         rd.Draw(mLeafVertex, st);
     }
-    
+
     //======================================================
     //PHASE 3 : PHYSIQUE DE L'ARBRE
     //======================================================
-    
+
     void Tree::InitializePhysicComponents() {
+        mParts2D.Vider();
+        //Definiton des reglages
+        mParts2D.reglages.vent = 2.f;
+        mParts2D.reglages.sousPas = 15;
         //pour chaque branches geometriques on cree une branche physique
         for (uint32 i = 0; i < mBranches.Size(); i++) {
-            mParts2D.NouveauCorps(physics::NkMateriauP2D::NK_CORDE);
-            uint32 corpsId = mParts2D.corps[i].id;
+            uint32 corpsId = mParts2D.NouveauCorps(physics::NkMateriauP2D::NK_GELEE);
             const Branch& b = mBranches[i];
+            uint32 prev = 0;
             for (uint32 j = 0; j < b.nodes.Size(); j++) {
                 math::NkVec2f pos = b.nodes[j].pos;
-                mParts2D.AjouterParticule(corpsId, pos, b.nodes[j].width / 2);
-                
-                if ((j + 1) < b.nodes.Size()) {
-                    math::NkVec2f nextPos = b.nodes[j + 1].pos;
-                    mParts2D.AjouterParticule(corpsId, nextPos, b.nodes[j + 1].width / 2);
+                uint32 pId = mParts2D.AjouterParticule(corpsId, pos, b.nodes[j].width / 2);
+                physics::NkParticule2D& p = mParts2D.particules[mParts2D.particules.Size() - 1];
+                p.repos = pos;
+                if (j > 0) {
+                    mParts2D.AjouterLien(prev, pId, physics::NkGenreLien2D::NK_STRUCTURE);
                 }
+                prev = pId;
+            }
+            mParts2D.FinaliserCorps(corpsId);
+
+            //assignation des caracteiristiques importantes
+            physics::NkCorpsP2D& c = mParts2D.corps[mParts2D.corps.Size() - 1];
+            c.formeRaideur = 0.5f * math::NkPow(0.4f, (float32)mBranches[i].level);
+            c.resistance = 5.4f;
+            c.masseParticule = 5.f;
+            c.amortissement = 0.8f;
+            c.autoCollision = false;
+        }
+    }
+
+    void Tree::UpdateGeomtrie(float32 dt) {
+        for (int i = 0; i < mParts2D.corps.Size(); i++) {
+            physics::NkCorpsP2D& a = mParts2D.corps[i];
+            physics::NkCorpsP2D& b = mParts2D.corps[(i + 1) >= mParts2D.corps.Size() ? 0 : i + 1];
+            mParts2D.RelierCorps(a.id, b.id, 5.f);
+            // physics::NkParticule2D& p1 = mParts2D.particules[a.debut];
+            // physics::NkParticule2D& p2 = mParts2D.particules[b.debut];
+            // mParts2D.Relier(a.debut, b.debut, 10.f);
+        }
+        mParts2D.Pas(dt);
+        
+        const uint32 nb = (uint32)mBranches.Size();
+        for (uint32 i = 0; i < nb && i < (uint32)mParts2D.corps.Size(); ++i) {
+            const physics::NkCorpsP2D& c = mParts2D.corps[i];
+            Branch& br = mBranches[i];
+            const uint32 n = (uint32)br.nodes.Size();
+            for (uint32 k = 0; k < n && k < c.nombre; ++k) {
+                br.nodes[k].pos = mParts2D.particules[c.debut + k].pos;
             }
         }
     }
-    
+
 }

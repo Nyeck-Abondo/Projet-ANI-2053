@@ -14,7 +14,8 @@ namespace game {
         }
         //construction de l'arbre (test visuel)
         mArbre.Build(math::NkVec2f(0.f, 0.f));
-        mArbre.GenerateRenderData(mRand); 
+        mArbre.GenerateRenderData(mRand);
+        mArbre.InitializePhysicComponents();
         return true;
     }
     void MissionMangue::OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) {
@@ -36,6 +37,21 @@ namespace game {
         if (mSplah.Avancer(deltaTime)) {
             return;   
         }
+
+        mPhysicThread.Start([&, this] (void*) {
+            mArbre.UpdateGeomtrie(deltaTime);
+        });
+
+        mRenderThread.Start([&, this] (void*) {
+            mArbre.GenerateRenderData(mRand);
+        });
+        if (mRenderThread.Joinable()) {
+            mRenderThread.Join();
+        }
+
+        if (mPhysicThread.Joinable()) {
+            mPhysicThread.Join();
+        }
         const auto sz = Target().GetSize();
         renderer::NkTransform world;
         world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
@@ -44,6 +60,7 @@ namespace game {
 
         mArbre.DrawTreeBody(Target(), st);
         mArbre.DrawTreeLeaves(Target(), st);
+
     }
 
 }

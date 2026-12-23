@@ -32,7 +32,16 @@ namespace game {
             return;
         }
 
+        const auto sz = Target().GetSize();
+        renderer::NkTransform world;
+        world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
+        world.Scale(math::NkVec2f(100.f, -100.f));
+        renderer::NkRenderStates st(world);
+
+        mArbre.DrawTreeBody(Target(), st);
+        mArbre.DrawTreeLeaves(Target(), st);
     }
+    
     void MissionMangue::OnTick(nkentseu::float32 deltaTime) {
         if (mSplah.Avancer(deltaTime)) {
             return;   
@@ -52,15 +61,6 @@ namespace game {
         if (mPhysicThread.Joinable()) {
             mPhysicThread.Join();
         }
-        const auto sz = Target().GetSize();
-        renderer::NkTransform world;
-        world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
-        world.Scale(math::NkVec2f(100.f, -100.f));
-        renderer::NkRenderStates st(world);
-
-        mArbre.DrawTreeBody(Target(), st);
-        mArbre.DrawTreeLeaves(Target(), st);
-
     }
 
 }

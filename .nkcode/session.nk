@@ -1,13 +1,12 @@
 nksession/2
-active 6
+active 4
 ui 0 1
 K host-clang
 F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/.gitignore
 F 15 17 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Scene/Scene.jenga
-F 197 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkParticules2D.h
+F 383 65 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkParticules2D.h
 F 33 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
-F 14 23 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
-F 52 27 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
-F 280 38 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
-F 11 59 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
-F 225 17 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKThreading/NkThread.h
+F 8 50 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 136 81 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
+F 31 58 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 361 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp

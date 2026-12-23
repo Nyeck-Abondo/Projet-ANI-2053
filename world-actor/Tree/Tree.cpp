@@ -244,7 +244,7 @@ namespace world {
             const math::NkVec2f p3 = attach.pos - nrmDir;
             const math::NkVec2f p4 = attach.pos - nrmDir + dir;
 
-            uint8 factor = rand.Entre(97.f, 140.f);
+            uint8 factor = rand.Entre(97.f, 112.f);
             math::NkColor col = rand.Entre(80.f, 81.f) == 80.05f ?  mConfig.leafColor : math::NkColor{19, 97, 42, 255};
 
             const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
@@ -277,8 +277,12 @@ namespace world {
     void Tree::InitializePhysicComponents() {
         mParts2D.Vider();
         //Definiton des reglages
-        mParts2D.reglages.vent = 2.f;
-        mParts2D.reglages.sousPas = 15;
+        mParts2D.reglages.vent = 17.5f;
+        mParts2D.reglages.sousPas = 6;
+        mParts2D.reglages.gravite = math::NkVec2f(0.f, 0.f);
+        mParts2D.reglages.amortAir = 9.f;
+        mParts2D.reglages.collisions = false;
+        mParts2D.reglages.limites.actif = false;
         //pour chaque branches geometriques on cree une branche physique
         for (uint32 i = 0; i < mBranches.Size(); i++) {
             uint32 corpsId = mParts2D.NouveauCorps(physics::NkMateriauP2D::NK_GELEE);
@@ -295,6 +299,8 @@ namespace world {
                 prev = pId;
             }
             mParts2D.FinaliserCorps(corpsId);
+            mRestCentre.PushBack(mParts2D.CentreCorps(corpsId));
+            mRestK.PushBack(mConfig.restStiffness * math::NkPow(mConfig.restLevelRatio, (float32)b.level));
 
             //assignation des caracteiristiques importantes
             physics::NkCorpsP2D& c = mParts2D.corps[mParts2D.corps.Size() - 1];
@@ -304,19 +310,40 @@ namespace world {
             c.amortissement = 0.8f;
             c.autoCollision = false;
         }
+        // liens entre particule mère-fille
+        auto dist = [&](uint32 a, uint32 c) {
+            return (mParts2D.particules[a].pos - mParts2D.particules[c].pos).Len();
+        };
+        for (uint32 i = 1; i < mBranches.Size(); i++) {
+            const Branch& b = mBranches[i];
+            const physics::NkCorpsP2D& cf = mParts2D.corps[i];
+            const physics::NkCorpsP2D& cm = mParts2D.corps[b.parentNode.branch];
+            const uint32 k = b.parentNode.node;
+            if (!b.hasParent || cf.nombre < 2 || k == 0) continue;
+            const uint32 mother  = cm.debut + k;
+            const uint32 neighbor = cm.debut + (k + 1 < cm.nombre ? k + 1 : k - 1);
+            const uint32 c1  = cf.debut + 1;
+            mParts2D.Relier(mother,  c1, dist(mother,  c1));
+            mParts2D.Relier(neighbor, c1, dist(neighbor, c1));
+        }
+
+        mParts2D.BasculerEpingle(mParts2D.corps[0].debut);
     }
 
     void Tree::UpdateGeomtrie(float32 dt) {
-        for (int i = 0; i < mParts2D.corps.Size(); i++) {
-            physics::NkCorpsP2D& a = mParts2D.corps[i];
-            physics::NkCorpsP2D& b = mParts2D.corps[(i + 1) >= mParts2D.corps.Size() ? 0 : i + 1];
-            mParts2D.RelierCorps(a.id, b.id, 5.f);
-            // physics::NkParticule2D& p1 = mParts2D.particules[a.debut];
-            // physics::NkParticule2D& p2 = mParts2D.particules[b.debut];
-            // mParts2D.Relier(a.debut, b.debut, 10.f);
+        if (dt > 1.f / 60.f) dt = 1.f / 60.f;
+        // chaque particule est rappelée vers sa position de repos
+        for (uint32 i = 0; i < (uint32)mParts2D.corps.Size() && i < (uint32)mRestCentre.Size(); ++i) {
+            const physics::NkCorpsP2D& c = mParts2D.corps[i];
+            for (uint32 q = c.debut; q < c.debut + c.nombre; ++q) {
+                physics::NkParticule2D& p = mParts2D.particules[q];
+                if (p.epingle) continue;
+                const math::NkVec2f repos = mRestCentre[i] + p.repos;
+                p.vit += (repos - p.pos) * mRestK[i] * dt * 1.5f;
+            }
         }
         mParts2D.Pas(dt);
-        
+
         const uint32 nb = (uint32)mBranches.Size();
         for (uint32 i = 0; i < nb && i < (uint32)mParts2D.corps.Size(); ++i) {
             const physics::NkCorpsP2D& c = mParts2D.corps[i];
@@ -325,6 +352,11 @@ namespace world {
             for (uint32 k = 0; k < n && k < c.nombre; ++k) {
                 br.nodes[k].pos = mParts2D.particules[c.debut + k].pos;
             }
+        }
+        // la racine d'une fille reste collée au nœud de sa mère
+        for (uint32 i = 1; i < nb; ++i) {
+            Branch& br = mBranches[i];
+            if (br.hasParent) br.nodes[0].pos = mBranches[br.parentNode.branch].nodes[br.parentNode.node].pos;
         }
     }
 

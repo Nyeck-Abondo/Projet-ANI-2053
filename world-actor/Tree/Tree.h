@@ -50,7 +50,7 @@ namespace world {
         float32 variationSplit = 0.3f;
         uint32 setpBetweenSplits = 3;
         uint32 maxLevel = 7;
-        uint32 maxNode = 1000;
+        uint32 maxNode = 1100;
         math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
         float32 thresholdWidth = 0.02f;
         math::NkColor branchColor = {107, 64, 9};
@@ -134,6 +134,7 @@ namespace world {
         */
         void InitializePhysicComponents();
         void UpdateGeomtrie(float32 dt);
+        physics::NkReglagesP2D& ParticlesSettings() { return mParts2D.reglages; }
 
         // setters
         void SetSeed(uint32 s) { seed = s; }

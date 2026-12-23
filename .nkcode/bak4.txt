@@ -1,132 +1,66 @@
-#pragma once
+#include "game.h"
 
-#include "NKMath/NKMath.h"
-#include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
-#include "NKCanvas/Renderer/Resources/NkTexture.h"
-#include "NKCanvas/Renderer/Core/NkVertexArray.h"
-#include "NKPhysics/NKPhysics.h"
-#include "Growth.h"
-#include "Random.h"
+namespace game {
 
-namespace world {
-    using namespace::nkentseu;
+    bool MissionMangue::OnGuiInit() {
+        mSplah.PoserJeu("Mission Mangue");
+        //chargements des assets
 
-    struct Node {
-        math::NkVec2f pos;
-        float32 width = 1.f;
-    };
-
-    struct NodeId {
-        uint32 branch = 0;
-        uint32 node = 0;
-    };
-
-    struct Branch {
-        NkVector<Node> nodes;
-        uint32 level = 0;
-        bool hasParent = false;
-        NodeId parentNode;
-        physic
-    };
-
-    struct Leaf {
-        NodeId anchor;
-        math::NkVec2f restDir;
-        float32 size = 1.f;
-        float32 teinte = 1.5f;
-        float32 rappel = 1.f;
-        float32 cut = 1.f;
-        float32 thresholdCouple;
-    };
-
-    struct TreeConfig {
-        float32 trunkWidth = 0.55f;
-        float32 widthRatio = 0.93f;
-        float32 widthSplitRatio = 0.7f;
-        float32 trunkLengh = 0.8f;
-        float32 lenghRatio = 0.92f;
-        float32 angleSplit = 0.8f;
-        float32 deviation = 0.3f;
-        float32 variationSplit = 0.3f;
-        uint32 setpBetweenSplits = 3;
-        uint32 maxLevel = 7;
-        uint32 maxNode = 20000;
-        math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
-        float32 thresholdWidth = 0.02f;
-        math::NkColor branchColor = {107, 64, 9};
-
-        //configuration des feuilles par branches
-        uint32 leavesAverage = 40;
-        uint32 minLevel = 1;
-        float32 sizeVariation = 0.5f;
-        float32 minRappel = 1.f;
-        float32 maxRappel = 4.f;
-        math::NkVec2f leafSize = {0.17f, 0.32f};
-        math::NkColor leafColor = {34, 177, 76};
-    };
-
-    //resultat de la croissance
-    struct GrowthResult {
-        bool split = false;
-        Node node;
-        ScafoldNode scafNode;
-        uint32 level = 0;
-        NodeId root;
-    };
-
-    class Tree {
-        private:
-        NkVector<Branch> mBranches;
-        NkVector<Leaf> mLeaves;
-        TreeConfig mConfig;
-        uint32 seed = 0;
-
-        //Rendu
-        renderer::NkTexture mleafTex;
-        NkVector<renderer::NkVertexArray> mBranchVertex;
-        renderer::NkVertexArray mLeafVertex;
-        NkImage leafImg;
-        bool texLoadedOnce;
-
-        public:
-        Tree (uint32 graine = 0)
-        : seed(graine) {
-            texLoadedOnce = false;
+        if(mArbre.LoadAsset(Target(), "ressources/leaf.png")) {
+            logger.Info("[APP] : CHARGEMEN ");
+        }
+        else {
+            logger.Error("[APP] : IMPOSSIBLE DE CHARGER LA TEXTURE");
+        }
+        //construction de l'arbre (test visuel)
+        mArbre.Build(math::NkVec2f(0.f, 0.f));
+        mArbre.GenerateRenderData(mRand);
+        mArbre.InitializePhysicComponents();
+        return true;
+    }
+    void MissionMangue::OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) {
+        const nkentseu::renderer::NkLayoutInfo& info = Layout();
+        if (!mSplah.Termine()) {
+            mSplah.Dessiner(
+            nkentseu::renderer::NkCanvasGuiApp::Gui().dl,
+            nkentseu::renderer::NkCanvasGuiApp::FontTitle(),
+            nkentseu::renderer::NkCanvasGuiApp::FontBody(),
+            nkentseu::renderer::NkCanvasGuiApp::FontSmall(),
+            {{0, 0}, nkentseu::renderer::NkCanvasGuiApp::Window().GetSize()}, LogoRihenTexId(),
+            LogoCompletRihenTexId()
+        );
+            return;
         }
 
-        uint32 NodeCount() const;
-        // methodes de croissance
-        NKENTSEU_INLINE math::NkVec2f ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand);
-        NKENTSEU_INLINE bool ShouldSplit(uint32 node, uint32 level);
-        NKENTSEU_INLINE GrowthResult BranchGrowth(ScafoldBranch& sfBranch, Branch& b, uint32 indexB, Alea& rand);
-        NKENTSEU_INLINE bool TreeGrowth(ScafoldTree& scfTree, Alea& rand);
-
-        //traitement geometrique des feuilles
-        void SetLeaves(Alea& rand);
-        void LeavesOnBranch(uint32 branch, NkVector<uint32>& leavesId);
-
-        //contruciton
-        void Build(const math::NkVec2f& base);
-        //Rendu de l'Arbre
-        void GenerateRenderData(Alea& rand);
-        void DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
-        void DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
-        bool LoadAsset(renderer::NkRenderTarget& rd, const char* path) {
-            leafImg.LoadFromFile(path);
-            if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
-                return true;
-            }
-            return false;
+    }
+    void MissionMangue::OnTick(nkentseu::float32 deltaTime) {
+        if (mSplah.Avancer(deltaTime)) {
+            return;   
         }
 
-        // setters
-        void SetSeed(uint32 s) { seed = s; }
-        void SetConfig(TreeConfig& cfg) { mConfig = cfg; }
+        mPhysicThread.Start([&, this] (void*) {
+            mArbre.UpdateGeomtrie(deltaTime);
+        });
 
-        //getters
-        uint32 GetSeed() const { return seed; }
-        const NkVector<Branch>& GetAllBranches() const { return mBranches; }
-        const NkVector<Leaf>&   GetAllLeaves()   const { return mLeaves; }
-    };
+        mRenderThread.Start([&, this] (void*) {
+            mArbre.GenerateRenderData(mRand);
+        });
+        if (mRenderThread.Joinable()) {
+            mRenderThread.Join();
+        }
+
+        if (mPhysicThread.Joinable()) {
+            mPhysicThread.Join();
+        }
+        const auto sz = Target().GetSize();
+        renderer::NkTransform world;
+        world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
+        world.Scale(math::NkVec2f(100.f, -100.f));
+        renderer::NkRenderStates st(world);
+
+        mArbre.DrawTreeBody(Target(), st);
+        mArbre.DrawTreeLeaves(Target(), st);
+
+    }
 
 }

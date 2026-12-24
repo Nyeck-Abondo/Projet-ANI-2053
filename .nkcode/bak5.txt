@@ -38,12 +38,13 @@ namespace nkentseu {
                 //gestion de la sprite d'images
                 math::NkRect2f size;
                 float32 mPeriod = 0.083f;
+                float32 mWalkPeriod = 
                 NkImage mPlayerImg;
                 NkImage mActionImg;
                 renderer::NkSprite mSprite;
                 renderer::NkSprite mActSprite;
                 renderer::NkTexture mtex;
-                
+                float32 elapsed = 0.f;
                 
     
                 //stats de jeu

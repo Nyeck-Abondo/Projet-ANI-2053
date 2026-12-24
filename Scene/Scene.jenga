@@ -6,30 +6,25 @@
 
 from Jenga import *
 
-with workspace("Scene"):
-    useconfig("../NKCanvas/NKCanvas.jenga")
-    configurations(['Debug', 'Release'])
-    targetoses([TargetOS.WINDOWS])
-    targetarchs([TargetArch.X86_64])
+with project ("Scene"):
+    staticlib()
+    cppcompiler("clang++")
+    cppdialect("c++17")
+    language("c++")
+    includedirs(["Scenes", "SceneManager"])
+    files(["./**.cpp"])
+    usenkcanvas()
 
-    with project ("Scene"):
-        cppcompiler("clang++")
-        cppdialect("c++17")
-        language("c++")
-        includedirs(".")
-        files(["./**.cpp"])
-        usenkcanvas()
 
-    
-    # Default toolchain (auto-detected)
-    # usetoolchain("host-gcc")
-    
-    # Uncomment to use Unitest testing framework
-    # with unitest() as u:
-    #     u.Precompiled()
-    
-    # Add your projects here
-    # with project("MyApp"):
-    #     consoleapp()
-    #     language("C++")
-    #     files(["src/**.cpp"])
+# Default toolchain (auto-detected)
+# usetoolchain("host-gcc")
+
+# Uncomment to use Unitest testing framework
+# with unitest() as u:
+#     u.Precompiled()
+
+# Add your projects here
+# with project("MyApp"):
+#     consoleapp()
+#     language("C++")
+#     files(["src/**.cpp"])

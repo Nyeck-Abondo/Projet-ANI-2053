@@ -1,6 +1,10 @@
 #pragma once
 
 #include "NKMath/NKMath.h"
+#include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
+#include "NKCanvas/Renderer/Resources/NkTexture.h"
+#include "NKCanvas/Renderer/Core/NkVertexArray.h"
+#include "NKPhysics/NKPhysics.h"
 #include "Growth.h"
 #include "Random.h"
 
@@ -22,39 +26,45 @@ namespace world {
         uint32 level = 0;
         bool hasParent = false;
         NodeId parentNode;
+        physics::NkCorpsP2D body;
     };
 
     struct Leaf {
         NodeId anchor;
         math::NkVec2f restDir;
         float32 size = 1.f;
-        float32 teinte = 0.f;
+        float32 teinte = 1.5f;
         float32 rappel = 1.f;
         float32 cut = 1.f;
         float32 thresholdCouple;
     };
 
     struct TreeConfig {
-        float32 trunkWidth;
-        float32 widthRatio;
-        float32 widthSplitRatio;
-        float32 trunkLengh;
-        float32 lenghRatio;
-        float32 angleSplit;
-        float32 deviation;
-        float32 variationSplit;
-        uint32 setpBetweenSplits = 5;
-        uint32 maxLevel;
-        uint32 maxNode;
-        math::NkVec2f attraction;
-        float32 thresholdWidth = 0.8f;
+        float32 trunkWidth = 0.55f;
+        float32 widthRatio = 0.93f;
+        float32 widthSplitRatio = 0.7f;
+        float32 trunkLengh = 0.8f;
+        float32 lenghRatio = 0.92f;
+        float32 angleSplit = 0.8f;
+        float32 deviation = 0.3f;
+        float32 variationSplit = 0.3f;
+        uint32 setpBetweenSplits = 3;
+        uint32 maxLevel = 7;
+        uint32 maxNode = 1100;
+        math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
+        float32 thresholdWidth = 0.02f;
+        math::NkColor branchColor = {107, 64, 9};
+        float32 restStiffness = 60.f;      // raideur de rappel au niveau du tronc (1/s²)
+        float32 restLevelRatio = 0.4f;
 
         //configuration des feuilles par branches
-        uint32 leavesAverage = 15;
+        uint32 leavesAverage = 40;
         uint32 minLevel = 1;
         float32 sizeVariation = 0.5f;
         float32 minRappel = 1.f;
         float32 maxRappel = 4.f;
+        math::NkVec2f leafSize = {0.17f, 0.32f};
+        math::NkColor leafColor = {34, 177, 76};
     };
 
     //resultat de la croissance
@@ -73,21 +83,67 @@ namespace world {
         TreeConfig mConfig;
         uint32 seed = 0;
 
+        //Rendu
+        renderer::NkTexture mleafTex;
+        NkVector<renderer::NkVertexArray> mBranchVertex;
+        renderer::NkVertexArray mLeafVertex;
+        NkImage leafImg;
+        bool texLoadedOnce;
+
+        //physiques
+        physics::NkParticules2D mParts2D;
+        NkVector<math::NkVec2f> mRestCentre;
+        NkVector<float32> mRestK;
+
         public:
-        Tree(TreeConfig& cfg) : mConfig(cfg) {}
-        
+        Tree (uint32 graine = 0)
+        : seed(graine) {
+            texLoadedOnce = false;
+        }
+
+        uint32 NodeCount() const;
         // methodes de croissance
-        math::NkVec2f ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand);
+        NKENTSEU_INLINE math::NkVec2f ComputeDirection(const ScafoldNode& current, float32 newLengh, Alea& rand);
         NKENTSEU_INLINE bool ShouldSplit(uint32 node, uint32 level);
         NKENTSEU_INLINE GrowthResult BranchGrowth(ScafoldBranch& sfBranch, Branch& b, uint32 indexB, Alea& rand);
         NKENTSEU_INLINE bool TreeGrowth(ScafoldTree& scfTree, Alea& rand);
-        
+
         //traitement geometrique des feuilles
         void SetLeaves(Alea& rand);
         void LeavesOnBranch(uint32 branch, NkVector<uint32>& leavesId);
-        
+
         //contruciton
         void Build(const math::NkVec2f& base);
+        //Rendu de l'Arbre
+        void GenerateRenderData(Alea& rand);
+        void DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
+        void DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
+        bool LoadAsset(renderer::NkRenderTarget& rd, const char* path) {
+            leafImg.LoadFromFile(path);
+            if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
+                return true;
+            }
+            return false;
+        }
+
+        //Physique de l'Arbre
+        /**
+        * Initialise la liste des NkCorpsP2D et NkParticule2D pour leurs
+        * donner une position initiale considere comme position de repos
+        * Elle se lance après la première construction géométrique de l'arbre
+        */
+        void InitializePhysicComponents();
+        void UpdateGeomtrie(float32 dt);
+        physics::NkReglagesP2D& ParticlesSettings() { return mParts2D.reglages; }
+
+        // setters
+        void SetSeed(uint32 s) { seed = s; }
+        void SetConfig(TreeConfig& cfg) { mConfig = cfg; }
+
+        //getters
+        uint32 GetSeed() const { return seed; }
+        const NkVector<Branch>& GetAllBranches() const { return mBranches; }
+        const NkVector<Leaf>&   GetAllLeaves()   const { return mLeaves; }
     };
 
 }

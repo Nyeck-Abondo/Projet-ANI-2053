@@ -1,16 +1,11 @@
 nksession/2
-active 4
+active 1
 ui 0 1
 K host-clang
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/.gitignore
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Scene/Scene.jenga
-F 383 65 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkParticules2D.h
-F 33 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
-F 62 9 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
-F 9 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/ressources/Character_walking_running_jumpin…_09ffd2ef.png
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/ressources/keyboard-&-mouse_sheet_double.png
-F 13 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Scene/SceneManager/SceneManager.h
-F 0 0 0 0 11 Tableau 1.nktableau
+F 0 0 0 0 0 Tableau 1.nktableau
+F 30 66 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.cpp
+F 365 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
+F 27 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Random.h
+F 19 5 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
+F 45 38 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.h
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/ressources/g.png

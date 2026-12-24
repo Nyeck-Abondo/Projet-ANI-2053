@@ -5,6 +5,7 @@ project	World-actor
 dir	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor
 std	c++17
 inc	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor\Tree
+inc	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor\Player
 inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKCanvas\include
 inc	E:\All Github\Github\NV 2\Projet-ANI-2053\Kits\NKPhysics\include
 project	Game

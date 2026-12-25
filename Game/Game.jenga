@@ -1,0 +1,13 @@
+from Jenga import *
+
+with project ("Game"):
+    windowedapp()
+    cppcompiler("clang++")
+    cppdialect("c++17")
+    language("c++")
+    includedirs(["."])
+    files(["./**.cpp"])
+    usenkcanvas()
+    usenkphysics()
+    
+    dependson(["World-actor"])

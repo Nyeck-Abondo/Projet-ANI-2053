@@ -1,0 +1,11 @@
+from Jenga import *
+
+with project ("World-actor"):
+    staticlib()
+    cppcompiler("clang++")
+    cppdialect("c++17")
+    language("c++")
+    includedirs(["Tree"])
+    files(["./Tree/**.cpp"])
+    usenkcanvas()
+    usenkphysics()

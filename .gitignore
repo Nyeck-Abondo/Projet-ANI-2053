@@ -68,3 +68,5 @@ Testing/
 .cache/
 # le kit
 NKCanvas
+Kits
+.nkcode/

@@ -5,7 +5,7 @@
 // =============================================================================
 
 #include "NKCore/NkTypes.h"
-#include "./Scene/SceneType.h"
+#include "../SceneType.h"
 #include "../Scenes/Scenes.h"
 #include "NKContainers/Associative/NkUnorderedMap.h"
 #include "NKContainers/Sequential/NkVector.h"

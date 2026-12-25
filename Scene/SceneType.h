@@ -5,7 +5,7 @@
 // =============================================================================
 
 #include "NKCore/NkTypes.h"
-#include "Scene/Scenes/Scenes.h"
+#include "Scenes/Scenes.h"
 
 namespace nkentseu {
 

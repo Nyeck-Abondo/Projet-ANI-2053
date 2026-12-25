@@ -7,12 +7,14 @@
 from Jenga import *
 
 with workspace("Scene"):
+   
     useconfig("../NKCanvas/NKCanvas.jenga")
     configurations(['Debug', 'Release'])
     targetoses([TargetOS.WINDOWS])
     targetarchs([TargetArch.X86_64])
 
     with project ("Scene"):
+        staticlib()
         cppcompiler("clang++")
         cppdialect("c++17")
         language("c++")

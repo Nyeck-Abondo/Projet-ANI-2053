@@ -3,8 +3,8 @@
 // Projet : AN2-J11 — Les mangues du voisin
 // =============================================================================
 
-#include "Scene/Scenes/Scenes.h"
-#include "Scene/SceneManager/SceneManager.h"
+#include "./Scene/Scenes/Scenes.h"
+#include "./Scene/SceneManager/SceneManager.h"
 
 namespace nkentseu {
 

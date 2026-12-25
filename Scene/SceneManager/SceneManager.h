@@ -5,24 +5,13 @@
 // =============================================================================
 
 #include "NKCore/NkTypes.h"
-#include "Scene/Scenes/Scenes.h"
+#include "./Scene/SceneType.h"
+#include "../Scenes/Scenes.h"
 #include "NKContainers/Associative/NkUnorderedMap.h"
 #include "NKContainers/Sequential/NkVector.h"
 #include "NKMemory/NkUniquePtr.h"
 
 namespace nkentseu {
-
-	/// Choix effectués par les joueurs dans les menus (configuré pour le LAN).
-	struct EtatSelectionMenu {
-			ModeReseau modeReseau = ModeReseau::LAN;          // Mode LAN sur machines dédiées
-			bool estHoteLAN = false;                          // Vrai si cette machine héberge la partie LAN
-			NkString adresseHoteLAN;                          // Adresse IP / identifiant de l'hôte LAN
-			int32 identifiantPersonnageChoisi = -1;            // Personnage sélectionné
-			RoleJoueur roleChoisi = RoleJoueur::Aucun;         // Rôle sélectionné (lanceur, attrapeur, guetteur)
-			int32 difficulteChoisie = 1;                       // Difficulté choisie
-			int32 identifiantNiveauChoisi = 1;                // Niveau sélectionné
-			uint32 objectifManguesMures = 10;                  // Mangues mûres à réunir dans le sac
-	};
 
 	/// Gère l'enregistrement et la pile de navigation des scènes.
 	class GestionnaireScenes {
@@ -63,13 +52,6 @@ namespace nkentseu {
 
 			EtatSelectionMenu &ObtenirEtatSelection() noexcept;
 			const EtatSelectionMenu &ObtenirEtatSelection() const noexcept;
-
-			void DefinirEstHoteLAN(bool estHote) noexcept;
-			void DefinirAdresseHoteLAN(const NkString &adresse);
-			void DefinirPersonnageChoisi(int32 identifiantPersonnage) noexcept;
-			void DefinirRoleChoisi(RoleJoueur role) noexcept;
-			void DefinirDifficulteChoisie(int32 difficulte) noexcept;
-			void DefinirNiveauChoisi(int32 identifiantNiveau) noexcept;
 
 		private:
 			Scene *TrouverScene(IdentifiantScene identifiant) const noexcept;

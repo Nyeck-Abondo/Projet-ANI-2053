@@ -3,7 +3,7 @@
 // Projet : AN2-J11 — Les mangues du voisin (mode multijoueur LAN)
 // =============================================================================
 
-#include "Scene/SceneManager/SceneManager.h"
+#include "SceneManager.h"
 
 namespace nkentseu {
 
@@ -158,31 +158,7 @@ namespace nkentseu {
 		return mEtatSelection;
 	}
 
-	void GestionnaireScenes::DefinirEstHoteLAN(bool estHote) noexcept {
-		mEtatSelection.modeReseau = ModeReseau::LAN;
-		mEtatSelection.estHoteLAN = estHote;
-	}
-
-	void GestionnaireScenes::DefinirAdresseHoteLAN(const NkString &adresse) {
-		mEtatSelection.modeReseau = ModeReseau::LAN;
-		mEtatSelection.adresseHoteLAN = adresse;
-	}
-
-	void GestionnaireScenes::DefinirPersonnageChoisi(int32 identifiantPersonnage) noexcept {
-		mEtatSelection.identifiantPersonnageChoisi = identifiantPersonnage;
-	}
-
-	void GestionnaireScenes::DefinirRoleChoisi(RoleJoueur role) noexcept {
-		mEtatSelection.roleChoisi = role;
-	}
-
-	void GestionnaireScenes::DefinirDifficulteChoisie(int32 difficulte) noexcept {
-		mEtatSelection.difficulteChoisie = difficulte;
-	}
-
-	void GestionnaireScenes::DefinirNiveauChoisi(int32 identifiantNiveau) noexcept {
-		mEtatSelection.identifiantNiveauChoisi = identifiantNiveau;
-	}
+	
 
 	Scene *GestionnaireScenes::TrouverScene(IdentifiantScene identifiant) const noexcept {
 		const int32 cle = static_cast<int32>(identifiant);

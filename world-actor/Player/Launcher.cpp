@@ -38,7 +38,8 @@ namespace nkentseu {
             if (elapsed >= mPeriod) {
                 math::NkRect2i r = {189 + 216 * i, 268, 100, 110};
                 mSprite.SetTextureRect(r);
-                mSprite.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }
@@ -54,7 +55,8 @@ namespace nkentseu {
             if (elapsed >= mPeriod) {
                 math::NkRect2i r = {190 + 216 * i, 388,  99, 112};
                 mSprite.SetTextureRect(r);
-                mSprite.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }
@@ -74,7 +76,8 @@ namespace nkentseu {
             if (elapsed >= mWalkPeriod) {
                 math::NkRect2i r = {203 + 216 * i,  17,  75, 117};
                 mSprite.SetTextureRect(r);
-                mSprite.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }
@@ -90,7 +93,8 @@ namespace nkentseu {
             if (elapsed >= mWalkPeriod) {
                 math::NkRect2i r = {201 + 216 * i, 141,  76, 118};
                 mSprite.SetTextureRect(r);
-                mSprite.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }
@@ -109,9 +113,6 @@ namespace nkentseu {
                 mSpriteAction.SetOrigin({r.width * 0.5f, r.height * 0.5f});
                 physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSpriteAction.SetPosition({b->position.x, b->position.y});
-                if (mSpriteAction.GetPosition().y >= mLimits.y - 0.0001f) {
-                    b->position.y = mLimits.y - 0.0002f;
-                }
                 i++;
                 elapsed = 0;
             }
@@ -127,7 +128,8 @@ namespace nkentseu {
             if (elapsed >= 0.08f) {
                 math::NkRect2i r = {258 + 194 * i, 138,  54, 117};
                 mSpriteAction.SetTextureRect(r);
-                mSpriteAction.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }
@@ -143,7 +145,8 @@ namespace nkentseu {
             if (elapsed >= 0.08f) {
                 math::NkRect2i r = {253 + 195 * i,  17,  55, 116};
                 mSpriteAction.SetTextureRect(r);
-                mSpriteAction.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }
@@ -175,7 +178,8 @@ namespace nkentseu {
             if (elapsed >= 0.2f) {
                 math::NkRect2i r = {237 + 191 * i, 384, 105, 114};
                 mSpriteAction.SetTextureRect(r);
-                mSpriteAction.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }
@@ -191,7 +195,8 @@ namespace nkentseu {
             if (elapsed >= 0.2f) {
                 math::NkRect2i r = {237 + 191 * i, 384, 105, 114};
                 mSpriteAction.SetTextureRect(r);
-                mSpriteAction.SetPosition({1800, 600});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
             }

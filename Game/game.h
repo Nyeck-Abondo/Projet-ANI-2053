@@ -22,7 +22,6 @@ namespace nkentseu {
             
             //Test du player avec le sol
             Launcher mP1;
-            physics::NkRigidBody mGroud;
             uint32 mGroundId;
             physics::NkBodyDef gDef;
             collision::NkShape gShape;
@@ -36,10 +35,10 @@ namespace nkentseu {
                 Config().fenetre.fullscreen    =    true;
                 Config().centered              =    true;
                 
-                gDef.type = physics::NkBodyType::DYNAMIC;
+                gDef.type = physics::NkBodyType::STATIC;
                 gDef.position = {960.f, 1000.f, 0};
                 gDef.flags = physics::NkBodyFlags::NK_BODY_NO_GRAVITY | physics::NkBodyFlags::NK_BODY_FIXED_ROT;
-                gShape = collision::NkShape::Box2D({960.f, 15.f}, {960.f, 50.f});
+                gShape = collision::NkShape::Box2D({960.f, 1000.f}, {960.f, 15.f});
                 mGroundId = PhyWorld.CreateBody(gDef, gShape);
             }
 

@@ -1,64 +1,54 @@
 #pragma once
-#ifndef __NKENTSEU_PLAYER_H__
-#define __NKENTSEU_PLAYER_H__
 
-#include "NKPhysics/NKPhysics.h"
-#include "NKImage/NKImage.h"
-#include "NKCanvas/Renderer/Resources/NkSprite.h"
-#include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
-#include "NKLogger/NkLog.h"
+#include "../world-actor/Tree/Tree.h"
+#include "NKCanvas/App/NkCanvasGuiApp.h"
+#include "NKCanvas/App/NkCanvasSplash.h"
+#include "NKThreading/NkThreadPool.h"
+#include "NKThreading/NkThread.h"
+#include "../world-actor/Player/Catcher.h"
+#include "../world-actor/Player/Launcher.h"
 
 namespace nkentseu {
 
     namespace game {
 
-        class Player {
+        class MissionMangue : public renderer::NkCanvasGuiApp {
+            private:
+            renderer::NkCanvasSplash mSplah;
+            world::Tree mArbre;
+            world::Alea mRand;
+            threading::NkThread mPhysicThread;
+            threading::NkThread mRenderThread;
+            
+            //Test du player avec le sol
+            Launcher mP1;
+            physics::NkRigidBody mGroud;
+            uint32 mGroundId;
+            physics::NkBodyDef gDef;
+            collision::NkShape gShape;
+
             public:
-                ~Player() = default;
-    
-                //Deplacement des joueurs
-                virtual void JumpToLeft (renderer::NkRenderTarget& tg, float32& dt) = 0;
-                virtual void JumpToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                virtual void WalkToLeft (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                virtual void WalkToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                virtual void RunToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                virtual void RunToLeft (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                virtual void StandBye (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                
-                //actions de jeu
-                virtual void HideToLeft (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                virtual void HideToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
-                virtual void WakeUp (renderer::NkRenderTarget& tg, float32 dt) = 0;
-    
-                virtual bool LoadPlayerAssets(renderer::NkRenderTarget& tg) = 0;
-    
-                // Setter communs aux joueurs
-                virtual void SetDetectionScore(uint32 v) {
-                    mDetectScore = v;
-                }
 
-            protected:
-                math::NkVec2f mPos;
-                math::NkVec2f mVelocity;
+            MissionMangue(): mArbre(-1), mP1({800, 900}) {
+                Config().height        =    1080;
+                Config().width         =    1920;
+                Config().resizable     =    false;
+                Config().fenetre.fullscreen    =    true;
+                Config().centered              =    true;
                 
-                //gestion de la sprite d'images
-                math::NkRect2f size;
-                float32 mPeriod = 0.083f;
-                float32 mWalkPeriod = 0.14f;
-                NkImage mPlayerImg;
-                NkImage mActionImg;
-                renderer::NkSprite mSprite, mSpriteAction;
-                renderer::NkSprite mActSprite;
-                renderer::NkTexture mtex, mtexAction;
-                float32 elapsed = 0.f;
-                
-    
-                //stats de jeu
-                uint32 mDetectScore;
-                uint32 mPoints;
+                gDef.type = physics::NkBodyType::DYNAMIC;
+                gDef.position = {96.f, 1000.f, 0};
+                gDef.flags = physics::NkBodyFlags::NK_BODY_NO_GRAVITY | physics::NkBodyFlags::NK_BODY_FIXED_ROT;
+                gShape = collision::NkShape::Box2D({960.f, 15.f}, {960.f, 50.f});
+                mGroundId = PhyWorld.CreateBody(gDef, gShape);
+            }
+
+            bool OnGuiInit() override;
+            void OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) override;
+            void OnTick(nkentseu::float32 deltaTime) override;
+            
         };
-
     }
-}
 
-#endif // __NKENTSEU_PLAYER_H__
+
+}

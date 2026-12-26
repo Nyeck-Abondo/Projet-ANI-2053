@@ -9,6 +9,11 @@ namespace nkentseu {
 
         class Launcher : public Player {
             public:
+            Launcher(math::NkVec2f pos) : Player(pos) {
+                // le lanceur a pour indice 1 et le receptionniste 2
+                // ces indices leurs sont reserves les reste des corps commenceront
+                // a l'indice 3 les joueurs sont les premiers crees
+            }
             ~Launcher() {}
 
             void JumpToLeft (renderer::NkRenderTarget& tg, float32& dt) override;
@@ -27,7 +32,14 @@ namespace nkentseu {
             void ThrowStoneToRight(renderer::NkRenderTarget& tg, float32 dt);
 
             bool LoadPlayerAssets(renderer::NkRenderTarget& tg) override;
-            private:
+
+            //intitialisation de la physiques
+            void InitPhysic(math::NkVec2f limits) override {
+                mCollShape = collision::NkShape::Box2D({mPlayerDef.position.x, mPlayerDef.position.y}, {50.f, 100.f});
+                mBodyId = PhyWorld.CreateBody(mPlayerDef, mCollShape);
+                logger.Warn("Creation du  joueur 1");
+                mLimits = limits;
+            }
         };
 
     }

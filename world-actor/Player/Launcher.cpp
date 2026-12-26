@@ -106,7 +106,12 @@ namespace nkentseu {
             if (elapsed >= 0.30f) {
                 math::NkRect2i r = {260 + 195 * i, 504,  44, 116};
                 mSpriteAction.SetTextureRect(r);
-                mSpriteAction.SetPosition({1800, 600});
+                mSpriteAction.SetOrigin({r.width * 0.5f, r.height * 0.5f});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
+                if (mSpriteAction.GetPosition().y >= mLimits.y - 0.0001f) {
+                    b->position.y = mLimits.y - 0.0002f;
+                }
                 i++;
                 elapsed = 0;
             }

@@ -7,6 +7,7 @@
 #include "NKCanvas/Renderer/Resources/NkSprite.h"
 #include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
 #include "NKLogger/NkLog.h"
+#include "../global.h"
 
 namespace nkentseu {
 
@@ -14,6 +15,10 @@ namespace nkentseu {
 
         class Player {
             public:
+                Player(math::NkVec2f pos) {
+                    mPlayerDef.flags = physics::NkBodyFlags::NK_BODY_FIXED_ROT;
+                    mPlayerDef.position = {pos.x, pos.y, 0.f};            
+                }
                 ~Player() = default;
     
                 //Deplacement des joueurs
@@ -30,19 +35,18 @@ namespace nkentseu {
                 virtual void HideToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
                 virtual void WakeUp (renderer::NkRenderTarget& tg, float32 dt) = 0;
     
-                virtual bool LoadPlayerAssets(renderer::NkRenderTarget& tg) = 0;
+                virtual bool LoadPlayerAssets (renderer::NkRenderTarget& tg) = 0;
     
+                //initialisation de la physique
+                virtual void InitPhysic(math::NkVec2f limits) = 0;
                 // Setter communs aux joueurs
-                virtual void SetDetectionScore(uint32 v) {
-                    mDetectScore = v;
-                }
+                void SetDetectionScore (uint32 v) { mDetectScore = v; }
+                
+                //getters
+                uint32& GetBodyId() { return mBodyId; }
 
             protected:
-                math::NkVec2f mPos;
-                math::NkVec2f mVelocity;
-                
                 //gestion de la sprite d'images
-                math::NkRect2f size;
                 float32 mPeriod = 0.083f;
                 float32 mWalkPeriod = 0.14f;
                 NkImage mPlayerImg;
@@ -52,10 +56,15 @@ namespace nkentseu {
                 renderer::NkTexture mtex, mtexAction;
                 float32 elapsed = 0.f;
                 
+                //physique de Deplacement
+                physics::NkBodyDef mPlayerDef;
+                collision::NkShape mCollShape;
+                uint32 mBodyId;
     
                 //stats de jeu
                 uint32 mDetectScore;
                 uint32 mPoints;
+                math::NkVec2f mLimits;
         };
 
     }

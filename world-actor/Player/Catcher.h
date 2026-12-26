@@ -7,6 +7,12 @@ namespace nkentseu {
 
         class Catcher : public Player {
             public:
+            Catcher(math::NkVec2f pos) : Player(pos) {
+                // le lanceur a pour indice 1 et le receptionniste 2
+                // ces indices leurs sont reserves les reste des corps commenceront
+                // a l'indice 3 les joueurs sont les premiers crees
+                mBodyId = PhyWorld.CreateBody(mPlayerDef, mCollShape);
+            }
             ~Catcher() {}
 
             void JumpToLeft (renderer::NkRenderTarget& tg, float32& dt) override;
@@ -25,6 +31,14 @@ namespace nkentseu {
             bool LoadPlayerAssets(renderer::NkRenderTarget& tg) override;
             void PullBagToLeft (renderer::NkRenderTarget& tg, float32 dt);
             void PullBagToRight (renderer::NkRenderTarget& tg, float32 dt);
+
+            //intitialisation de la physiques
+            void InitPhysic(math::NkVec2f limits) override {
+                mCollShape = collision::NkShape::Box2D({mPlayerDef.position.x, mPlayerDef.position.y}, {44.f, 50.f});
+                mBodyId = PhyWorld.CreateBody(mPlayerDef, mCollShape);
+                logger.Warn("Creation du  joueur 1");
+                mLimits = limits;
+            }
             private:
         };
 

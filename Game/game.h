@@ -22,13 +22,14 @@ namespace nkentseu {
             
             //Test du player avec le sol
             Launcher mP1;
+            Catcher mP2;
             uint32 mGroundId;
             physics::NkBodyDef gDef;
             collision::NkShape gShape;
 
             public:
 
-            MissionMangue(): mArbre(-1), mP1({800, 900}) {
+            MissionMangue(): mArbre(-1), mP1({800.f, 900.f}), mP2({1000.f, 900.f}) {
                 Config().height        =    1080;
                 Config().width         =    1920;
                 Config().resizable     =    false;
@@ -38,7 +39,7 @@ namespace nkentseu {
                 gDef.type = physics::NkBodyType::STATIC;
                 gDef.position = {960.f, 1000.f, 0};
                 gDef.flags = physics::NkBodyFlags::NK_BODY_NO_GRAVITY | physics::NkBodyFlags::NK_BODY_FIXED_ROT;
-                gShape = collision::NkShape::Box2D({960.f, 1000.f}, {960.f, 15.f});
+                gShape = collision::NkShape::Box2D({960.f, 1020.f}, {960.f, 15.f});
                 mGroundId = PhyWorld.CreateBody(gDef, gShape);
             }
 

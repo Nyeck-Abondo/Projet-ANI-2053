@@ -33,13 +33,11 @@ namespace nkentseu {
             void PullBagToRight (renderer::NkRenderTarget& tg, float32 dt);
 
             //intitialisation de la physiques
-            void InitPhysic(math::NkVec2f limits) override {
-                mCollShape = collision::NkShape::Box2D({mPlayerDef.position.x, mPlayerDef.position.y}, {44.f, 50.f});
+            void InitPhysic() override {
+                mCollShape = collision::NkShape::Box2D({mPlayerDef.position.x, mPlayerDef.position.y}, {50.f, 100.f});
                 mBodyId = PhyWorld.CreateBody(mPlayerDef, mCollShape);
                 logger.Warn("Creation du  joueur 1");
-                mLimits = limits;
             }
-            private:
         };
 
     }

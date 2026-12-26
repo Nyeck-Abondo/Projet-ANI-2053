@@ -38,7 +38,7 @@ namespace nkentseu {
                 virtual bool LoadPlayerAssets (renderer::NkRenderTarget& tg) = 0;
     
                 //initialisation de la physique
-                virtual void InitPhysic(math::NkVec2f limits) = 0;
+                virtual void InitPhysic() = 0;
                 // Setter communs aux joueurs
                 void SetDetectionScore (uint32 v) { mDetectScore = v; }
                 
@@ -64,7 +64,6 @@ namespace nkentseu {
                 //stats de jeu
                 uint32 mDetectScore;
                 uint32 mPoints;
-                math::NkVec2f mLimits;
         };
 
     }

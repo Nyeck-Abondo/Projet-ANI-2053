@@ -1,5 +1,5 @@
 nksession/2
-active 9
+active 8
 ui 0 1
 K host-clang
 F 0 0 0 0 0 Tableau 1.nktableau
@@ -9,6 +9,11 @@ F 49 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NK
 F 16 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
 F 11 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsMaterial.h
 F 10 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCollision/NkColTypes.h
-F 45 48 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
-F 37 56 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.h
-F 32 9 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
+F 31 69 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 37 112 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.h
+F 14 34 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
+F 157 30 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Catcher.cpp
+F 72 22 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 34 45 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Catcher.h
+F 40 40 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.h
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/ressources/catch.png

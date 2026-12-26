@@ -16,7 +16,9 @@ namespace nkentseu {
             }
             //construction de l'arbre (test visuel)
             mP1.LoadPlayerAssets(Target());
-            mP1.InitPhysic({0.f, 1000.f});
+            mP1.InitPhysic();
+            mP2.LoadPlayerAssets(Target());
+            mP2.InitPhysic();
             mArbre.Build(math::NkVec2f(0.f, 0.f));
             mArbre.GenerateRenderData(mRand);
             mArbre.InitializePhysicComponents();
@@ -53,9 +55,8 @@ namespace nkentseu {
 
             mPhysicThread.Start([&, this] (void*) {
                 mArbre.UpdateGeomtrie(deltaTime);
+                PhyWorld.Step(deltaTime);
             });
-            
-            PhyWorld.Step(deltaTime);
 
             mRenderThread.Start([&, this] (void*) {
                 mArbre.GenerateRenderData(mRand);
@@ -69,6 +70,7 @@ namespace nkentseu {
             }
             
             mP1.StandBye(Target(), deltaTime);
+            mP2.WakeUp(Target(), deltaTime);
         }
 
     }

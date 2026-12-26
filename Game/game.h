@@ -5,6 +5,7 @@
 #include "NKCanvas/App/NkCanvasSplash.h"
 #include "NKThreading/NkThreadPool.h"
 #include "NKThreading/NkThread.h"
+#include "../world-actor/Player/Catcher.h"
 #include "../world-actor/Player/Launcher.h"
 
 namespace nkentseu {

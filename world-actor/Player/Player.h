@@ -16,13 +16,19 @@ namespace nkentseu {
             public:
                 ~Player() = default;
     
-                virtual void JumpToLeft (renderer::NkRenderTarget& tg, float32& dt);
-                virtual void JumpToRight (renderer::NkRenderTarget& tg, float32 dt);
-                virtual void WalkToLeft (renderer::NkRenderTarget& tg, float32 dt);
-                virtual void WalkToRight (renderer::NkRenderTarget& tg, float32 dt);
-                virtual void RunToRight (renderer::NkRenderTarget& tg, float32 dt);
-                virtual void RunToLeft (renderer::NkRenderTarget& tg, float32 dt);
-                virtual void Hide(renderer::NkRenderTarget& tg, float32 dt);
+                //Deplacement des joueurs
+                virtual void JumpToLeft (renderer::NkRenderTarget& tg, float32& dt) = 0;
+                virtual void JumpToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                virtual void WalkToLeft (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                virtual void WalkToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                virtual void RunToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                virtual void RunToLeft (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                virtual void StandBye (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                
+                //actions de jeu
+                virtual void HideToLeft (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                virtual void HideToRight (renderer::NkRenderTarget& tg, float32 dt) = 0;
+                virtual void WakeUp (renderer::NkRenderTarget& tg, float32 dt) = 0;
     
                 virtual bool LoadPlayerAssets(renderer::NkRenderTarget& tg) = 0;
     
@@ -41,9 +47,9 @@ namespace nkentseu {
                 float32 mWalkPeriod = 0.14f;
                 NkImage mPlayerImg;
                 NkImage mActionImg;
-                renderer::NkSprite mSprite;
+                renderer::NkSprite mSprite, mSpriteAction;
                 renderer::NkSprite mActSprite;
-                renderer::NkTexture mtex;
+                renderer::NkTexture mtex, mtexAction;
                 float32 elapsed = 0.f;
                 
     

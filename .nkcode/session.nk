@@ -1,11 +1,20 @@
 nksession/2
-active 1
+active 4
 ui 0 1
 K host-clang
 F 0 0 0 0 0 Tableau 1.nktableau
-F 49 38 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.cpp
+F 6 8 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.cpp
 F 365 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
 F 27 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Random.h
-F 19 5 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
-F 40 35 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.h
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/ressources/g.png
+F 185 30 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
+F 46 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.h
+F 23 99 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Scene/SceneManager/SceneManager.h
+F 57 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasGuiApp.h
+F 212 17 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasApp.h
+F 85 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Core/NkTransformable.h
+F 0 17 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 22 76 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Catcher.h
+F 39 17 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Catcher.cpp
+F 8 43 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 28 73 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.h
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/Game.jenga

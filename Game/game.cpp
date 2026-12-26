@@ -65,7 +65,7 @@ namespace nkentseu {
                 mPhysicThread.Join();
             }
             
-            mP1.RunToLeft(Target(), deltaTime);
+            mP1.ThrowStoneToRight(Target(), deltaTime);
         }
 
     }

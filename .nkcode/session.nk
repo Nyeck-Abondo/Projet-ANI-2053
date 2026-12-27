@@ -1,19 +1,17 @@
 nksession/2
-active 8
+active 10
 ui 0 1
 K host-clang
-F 0 0 0 0 0 Tableau 1.nktableau
-F 15 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCollision/NkColShapes.h
-F 23 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsTypes.h
 F 49 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsWorld.h
-F 16 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
+F 33 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
 F 11 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsMaterial.h
-F 10 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCollision/NkColTypes.h
-F 31 69 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
-F 37 112 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.h
-F 14 34 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
-F 157 30 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Catcher.cpp
-F 72 22 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
-F 34 45 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Catcher.h
-F 40 40 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.h
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/ressources/catch.png
+F 47 55 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.h
+F 14 12 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.h
+F 65 34 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
+F 84 26 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 32 46 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 17 4 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Projet-ANI-2053.jenga
+F 0 0 0 1 0 Tableau 1.nktableau
+F 10 23 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/FORMAT.md
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/journal/25P938.md
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/CREDITS.md

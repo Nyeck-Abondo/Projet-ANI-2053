@@ -16,6 +16,7 @@ namespace nkentseu {
             private:
             renderer::NkCanvasSplash mSplah;
             world::Tree mArbre;
+            world::Tree mA2;
             world::Alea mRand;
             threading::NkThread mPhysicThread;
             threading::NkThread mRenderThread;
@@ -29,7 +30,7 @@ namespace nkentseu {
 
             public:
 
-            MissionMangue(): mArbre(-1), mP1({800.f, 900.f}), mP2({1000.f, 900.f}) {
+            MissionMangue(): mArbre(-1), mA2(-200), mP1({800.f, 900.f}), mP2({1000.f, 900.f}) {
                 Config().height        =    1080;
                 Config().width         =    1920;
                 Config().resizable     =    false;

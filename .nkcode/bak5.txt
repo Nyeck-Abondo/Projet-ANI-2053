@@ -1,54 +1,228 @@
-#pragma once
-
-#include "../world-actor/Tree/Tree.h"
-#include "NKCanvas/App/NkCanvasGuiApp.h"
-#include "NKCanvas/App/NkCanvasSplash.h"
-#include "NKThreading/NkThreadPool.h"
-#include "NKThreading/NkThread.h"
-#include "../world-actor/Player/Catcher.h"
-#include "../world-actor/Player/Launcher.h"
+#include "Launcher.h"
 
 namespace nkentseu {
-
     namespace game {
 
-        class MissionMangue : public renderer::NkCanvasGuiApp {
-            private:
-            renderer::NkCanvasSplash mSplah;
-            world::Tree mArbre;
-            world::Alea mRand;
-            threading::NkThread mPhysicThread;
-            threading::NkThread mRenderThread;
-            
-            //Test du player avec le sol
-            Launcher mP1;
-            physics::NkRigidBody mGroud;
-            uint32 mGroundId;
-            physics::NkBodyDef gDef;
-            collision::NkShape gShape;
+        void Launcher::JumpToLeft (renderer::NkRenderTarget& tg, float32& dt) {
 
-            public:
+        }
 
-            MissionMangue(): mArbre(-1), mP1({800, 900}) {
-                Config().height        =    1080;
-                Config().width         =    1920;
-                Config().resizable     =    false;
-                Config().fenetre.fullscreen    =    true;
-                Config().centered              =    true;
-                
-                gDef.type = physics::NkBodyType::DYNAMIC;
-                gDef.position = {96.f, 1000.f, 0};
-                gDef.flags = physics::NkBodyFlags::NK_BODY_NO_GRAVITY | physics::NkBodyFlags::NK_BODY_FIXED_ROT;
-                gShape = collision::NkShape::Box2D({960.f, 15.f}, {960.f, 50.f});
-                mGroundId = PhyWorld.CreateBody(gDef, gShape);
+        bool Launcher::LoadPlayerAssets(renderer::NkRenderTarget& tg) {
+            if (!mPlayerImg.Load("ressources/g.png", 4)) {
+                logger.Error("[MISSIOM MANGUE] : ECHEC DE CHARGEMENT DE LA SPRITE DU LANCEUR");
+                return false;
+            }
+            if (!mtex.LoadFromImage(*tg.GetRenderer(), mPlayerImg)) {
+                logger.Error("[MISSIOM MANGUE] : ECHEC DE CREATION DE LA TEXTURE");
+                return false;
+            }
+            mSprite.SetTexture(mtex);
+
+            if (!mActionImg.Load("ressources/Launcher-actions.png")) {
+                logger.Error("[MISSIOM MANGUE] : ECHEC DE CHARGEMENT DE LA SPRITE D'ACTIONS DU LANCEUR");
+                return false;
+            }
+            if (!mtexAction.LoadFromImage(*tg.GetRenderer(), mActionImg)) {
+                logger.Error("[MISSIOM MANGUE] : ECHEC DE CREATION DE LA TEXTURE");
+                return false;
             }
 
-            bool OnGuiInit() override;
-            void OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) override;
-            void OnTick(nkentseu::float32 deltaTime) override;
-            
-        };
+            mSpriteAction.SetTexture(mtexAction);
+            logger.Warn("[MISSIOM MANGUE] : creation de la sprite");
+            return true;
+        }
+
+        void Launcher::RunToLeft (renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            if (elapsed >= mPeriod) {
+                math::NkRect2i r = {189 + 216 * i, 268, 100, 110};
+                mSprite.SetTextureRect(r);
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSprite.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+            if (i == 4) {
+                i = 0;
+            }
+            tg.Draw(mSprite);
+        }
+
+        void Launcher::RunToRight(renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+            if (elapsed >= mPeriod) {
+                math::NkRect2i r = {190 + 216 * i, 388,  99, 112};
+                mSprite.SetTextureRect(r);
+                mSprite.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+            if (i == 4) {
+                i = 0;
+            }
+            b->position.x += 15.f;
+            mHiding = false;
+            mStanding = false;
+            tg.Draw(mSprite);
+        }
+
+        void Launcher::JumpToRight(renderer::NkRenderTarget& tg, float32 dt) {
+
+        }
+
+        void Launcher::WalkToLeft(renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+            if (elapsed >= mWalkPeriod) {
+                math::NkRect2i r = {203 + 216 * i,  17,  75, 117};
+                mSprite.SetTextureRect(r);
+                mSprite.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+            if (i == 4) {
+                i = 0;
+            }
+            b->position.x -= 5.f;
+            if (b->linearVelocity.x <= -20.0f) {
+                b->linearVelocity.x = -20.0f;
+            }
+            mHiding = false;
+            mStanding = false;
+            tg.Draw(mSprite);
+        }
+
+        void Launcher::WalkToRight(renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+            if (elapsed >= mWalkPeriod) {
+                math::NkRect2i r = {201 + 216 * i, 141,  76, 118};
+                mSprite.SetTextureRect(r);
+                mSprite.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+            if (i == 4) {
+                i = 0;
+            }
+            b->position.x -= 5.f;
+            mHiding = false;
+            mStanding = false;
+            tg.Draw(mSprite);
+        }
+
+        void Launcher::StandBye (renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            if (elapsed >= 0.30f) {
+                math::NkRect2i r = {260 + 195 * i, 504,  44, 116};
+                mSpriteAction.SetTextureRect(r);
+                mSpriteAction.SetOrigin({r.width * 0.5f, r.height * 0.5f});
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+            if (i == 4) {
+                i = 0;
+            }
+            mHiding = false;
+            mStanding = true;
+            tg.Draw(mSpriteAction);
+        }
+
+        void Launcher::HideToLeft(renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            if (elapsed >= 0.08f) {
+                math::NkRect2i r = {258 + 194 * i, 138,  54, 117};
+                mSpriteAction.SetTextureRect(r);
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+
+            mHiding = true;
+            mStanding = false;
+            tg.Draw(mSpriteAction);
+        }
+
+        void Launcher::HideToRight(renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            if (elapsed >= 0.08f) {
+                math::NkRect2i r = {253 + 195 * i,  17,  55, 116};
+                mSpriteAction.SetTextureRect(r);
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+
+            mHiding = true;
+            mStanding = false;
+            tg.Draw(mSpriteAction);
+        }
+
+        void Launcher::WakeUp (renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 4;
+            elapsed += dt;
+            if (elapsed >= 0.10f) {
+                math::NkRect2i r = {237 + 191 * i, 384, 105, 114};
+                mSpriteAction.SetTextureRect(r);
+                mSpriteAction.SetPosition({1800, 600});
+                i--;
+                elapsed = 0;
+            }
+
+            mHiding = false;
+            mStanding = false;
+            tg.Draw(mSpriteAction);
+        }
+
+        void Launcher::ThrowStoneToLeft(renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            if (elapsed >= 0.2f) {
+                math::NkRect2i r = {237 + 191 * i, 384, 105, 114};
+                mSpriteAction.SetTextureRect(r);
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+            if (i == 4) {
+                i = 0;
+            }
+            mHiding = false;
+            mStanding = false;
+            tg.Draw(mSpriteAction);
+        }
+
+        void Launcher::ThrowStoneToRight(renderer::NkRenderTarget& tg, float32 dt) {
+            static int32 i = 0;
+            elapsed += dt;
+            if (elapsed >= 0.2f) {
+                math::NkRect2i r = {237 + 191 * i, 384, 105, 114};
+                mSpriteAction.SetTextureRect(r);
+                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
+                mSpriteAction.SetPosition({b->position.x, b->position.y});
+                i++;
+                elapsed = 0;
+            }
+            if (i == 4) {
+                i = 0;
+            }
+            mHiding = true;
+            mStanding = false;
+            tg.Draw(mSpriteAction);
+        }
+
     }
-
-
 }

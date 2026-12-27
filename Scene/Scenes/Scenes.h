@@ -6,6 +6,7 @@
 
 #include "NKCore/NkTypes.h"
 #include"NKContainers/String/NkString.h"
+#include "NKGui/Core/NkGuiContext.h"
 
 
 namespace nkentseu {

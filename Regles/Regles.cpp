@@ -1,5 +1,5 @@
 // =============================================================================
-// GameRules.cpp — Implémentation des règles de Mission Mangues
+// GameRules.cpp — Implémentation ciblée Lanceur / Attrapeur
 // =============================================================================
 
 #include "Regles.h"
@@ -40,16 +40,21 @@ namespace nkentseu {
 		}
 	}
 
-	void GameRules::SignalerMaladresseDetection(EtatDetection &etat,
-												const math::NkVec2f &positionCaillou,
-												const math::NkVec2f &positionMangue,
-												bool receptionRatee,
-												float32 seuilY) noexcept {
-		const bool horsPlafondDeuxObjets = (positionCaillou.y > seuilY) && (positionMangue.y > seuilY);
-		if (receptionRatee || horsPlafondDeuxObjets) {
-			etat.timerBoostSecondes = DUREE_BOOST_DETECTION_SEC;
+	void GameRules::SignalerLancerRate(EtatDetection &etat,
+									   uint32 &scoreLanceur,
+									   const math::NkVec2f &positionCaillou,
+									   float32 plafondY) noexcept {
+		AppliquerPenaliteLancerRate(scoreLanceur);
+		etat.timerBoostSecondes = DUREE_BOOST_DETECTION_SEC;
+		if (positionCaillou.y > plafondY) {
 			etat.jauge += 1.0f;
 		}
+	}
+
+	void GameRules::SignalerReceptionRatee(EtatDetection &etat,
+										   uint32 &scoreAttrapeur) noexcept {
+		AppliquerPenaliteMangueTombee(scoreAttrapeur);
+		etat.timerBoostSecondes = DUREE_BOOST_DETECTION_SEC;
 	}
 
 	void GameRules::MettreAJourDetection(EtatDetection &etat,

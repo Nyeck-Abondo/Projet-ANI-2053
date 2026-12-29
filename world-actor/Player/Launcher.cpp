@@ -110,7 +110,7 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
-            b->position.x -= 5.f;
+            b->position.x += 5.f;
             mHiding = false;
             mStanding = false;
             tg.Draw(mSprite);
@@ -145,6 +145,9 @@ namespace nkentseu {
                 physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSpriteAction.SetPosition({b->position.x, b->position.y});
                 i++;
+                if (i == 4) {
+                    i = 4;
+                }
                 elapsed = 0;
             }
 

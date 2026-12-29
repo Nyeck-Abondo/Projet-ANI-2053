@@ -64,18 +64,18 @@ namespace nkentseu {
         void Catcher::JumpToRight(renderer::NkRenderTarget& tg, float32 dt) {
 
         }
-        
+
         void Catcher::JumpToLeft (renderer::NkRenderTarget& tg, float32& dt) {
-            
+
         }
 
         void Catcher::WalkToLeft(renderer::NkRenderTarget& tg, float32 dt) {
             static int32 i = 0;
             elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
             if (elapsed >= mWalkPeriod) {
                 math::NkRect2i r = {206 + 215 * i,  12,  71, 122};
                 mSprite.SetTextureRect(r);
-                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
@@ -83,16 +83,17 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            b->position.x -= 5.f;
             tg.Draw(mSprite);
         }
 
         void Catcher::WalkToRight(renderer::NkRenderTarget& tg, float32 dt) {
             static int32 i = 0;
             elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
             if (elapsed >= mWalkPeriod) {
                 math::NkRect2i r = {208 + 214 * i, 136,  72, 123};
                 mSprite.SetTextureRect(r);
-                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
@@ -100,6 +101,7 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            b->position += 5.f;
             tg.Draw(mSprite);
         }
 
@@ -129,10 +131,10 @@ namespace nkentseu {
                 physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSpriteAction.SetPosition({b->position.x, b->position.y});
                 i++;
+                if (i == 4) {
+                    i = 4;
+                }
                 elapsed = 0;
-            }
-            if (i == 4) {
-                i = 0;
             }
             tg.Draw(mSpriteAction);
         }

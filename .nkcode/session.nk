@@ -1,17 +1,14 @@
 nksession/2
-active 10
+active 9
 ui 0 1
 K host-clang
 F 49 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsWorld.h
 F 33 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
 F 11 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsMaterial.h
-F 47 55 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Player.h
-F 14 12 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.h
-F 65 34 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
-F 84 26 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
-F 32 46 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
 F 17 4 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Projet-ANI-2053.jenga
-F 0 0 0 1 0 Tableau 1.nktableau
-F 10 23 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/FORMAT.md
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/journal/25P938.md
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/CREDITS.md
+F 0 0 0 0 0 Tableau 1.nktableau
+F 5 8 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/SaveSystem/SaveFile.h
+F 148 26 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Launcher.cpp
+F 137 13 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Catcher.cpp

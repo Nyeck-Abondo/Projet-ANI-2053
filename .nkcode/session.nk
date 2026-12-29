@@ -1,16 +1,18 @@
 nksession/2
-active 6
+active 7
 ui 0 1
 K host-clang
 F 49 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsWorld.h
-F 33 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
-F 11 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsMaterial.h
-F 33 45 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
-F 7 37 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 33 13 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
 F 17 4 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Projet-ANI-2053.jenga
-F 23 40 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Ligths/Ligth.h
-F 262 16 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
-F 617 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKMath/NkAngle.h
-F 83 17 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Core/NkVertexArray.h
-F 38 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Core/NkRenderStates.h
-F 7 41 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/WorldActor.jenga
+F 5 9 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.h
+F 40 13 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 217 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasApp.h
+F 48 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Targets/NkRenderWindow.h
+F 153 5 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
+F 247 67 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
+F 124 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKContainers/Sequential/NkVector.h
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/WorldActor.jenga
+F 278 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKThreading/NkThread.h
+F 68 22 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.cpp
+F 305 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkParticules2D.h

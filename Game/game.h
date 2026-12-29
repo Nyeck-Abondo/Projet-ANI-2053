@@ -5,7 +5,7 @@
 #include "NKCanvas/App/NkCanvasSplash.h"
 #include "NKThreading/NkThreadPool.h"
 #include "NKThreading/NkThread.h"
-#include "../world-actor/Ligths/Ligth.h"
+#include "../world-actor/Lights/Light.h"
 
 namespace nkentseu {
 
@@ -15,16 +15,21 @@ namespace nkentseu {
             private:
             renderer::NkCanvasSplash mSplah;
             Light2D ml1;
-
+            NkVector<math::NkSegment> mseg;
+            world::Tree mT1;
+            world::Alea mRand;
+            threading::NkThread mPhysicThread;
+            
             public:
 
-            MissionMangue() {
+            MissionMangue() : mT1(-100) {
                 Config().height        =    1080;
                 Config().width         =    1920;
                 Config().resizable     =    false;
                 Config().fenetre.fullscreen    =    true;
                 Config().centered              =    true;
                 
+                ml1.GetCfg().type = LightType::CONE;
                 
             }
 

@@ -5,7 +5,7 @@ with project ("World-actor"):
     cppcompiler("clang++")
     cppdialect("c++17")
     language("c++")
-    includedirs(["Tree", "PLayer", "Ligths", "."])
+    includedirs(["Tree", "PLayer", "Lights", "."])
     files(["./**.cpp"])
     usenkcanvas()
     usenkphysics()

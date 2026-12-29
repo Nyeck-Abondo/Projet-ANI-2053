@@ -5,6 +5,7 @@
 #include "NKCanvas/Renderer/Resources/NkTexture.h"
 #include "NKCanvas/Renderer/Core/NkVertexArray.h"
 #include "NKPhysics/NKPhysics.h"
+#include "NKLogger/NkLog.h"
 #include "Growth.h"
 #include "Random.h"
 
@@ -88,6 +89,8 @@ namespace nkentseu {
             //Rendu
             renderer::NkTexture mleafTex;
             NkVector<renderer::NkVertexArray> mBranchVertex;
+            NkVector<math::NkSegment> mTreeSegment;
+            NkVector<math::NkColor> mleavesCol;
             renderer::NkVertexArray mLeafVertex;
             NkImage leafImg;
             bool texLoadedOnce;
@@ -116,17 +119,16 @@ namespace nkentseu {
 
             //contruciton
             void Build(const math::NkVec2f& base);
+            void AddSegments(math::NkVec2f a, math::NkVec2f b) {
+                mTreeSegment.PushBack({a, b});
+            }
             //Rendu de l'Arbre
             void GenerateRenderData(Alea& rand);
             void DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
             void DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
-            bool LoadAsset(renderer::NkRenderTarget& rd, const char* path) {
-                leafImg.LoadFromFile(path);
-                if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
-                    return true;
-                }
-                return false;
-            }
+            bool LoadAsset(renderer::NkRenderTarget& rd, const char* path);
+            void ComputeLeavesColors (Alea& rand);
+            void InitTree(renderer::NkRenderTarget& rd, Alea& rand, const char* path);
 
             //Physique de l'Arbre
             /**
@@ -144,6 +146,7 @@ namespace nkentseu {
 
             //getters
             uint32 GetSeed() const { return seed; }
+            NkVector<math::NkSegment>& GetTreeSegments() { return mTreeSegment; }
             const NkVector<Branch>& GetAllBranches() const { return mBranches; }
             const NkVector<Leaf>&   GetAllLeaves()   const { return mLeaves; }
         };

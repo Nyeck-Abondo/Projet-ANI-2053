@@ -203,6 +203,7 @@ namespace nkentseu {
         //    PHASE 2 : RENDU DE L'Arbre
         //===========================================
         void Tree::GenerateRenderData(Alea& rand) {
+            mTreeSegment.Clear();
             // RENDU DES BRANCHES
             mBranchVertex.Clear();
             for (const auto& b : mBranches) {
@@ -214,6 +215,7 @@ namespace nkentseu {
                     const Node& n = b.nodes[i > 0 ? i - 1 : i];
                     const Node& next = b.nodes[i + 1 < nbNode ? i + 1 : i];
                     //vecteur direction entre les deux noeuds
+                    AddSegments(n.pos, next.pos);
                     math::NkVec2f dir = next.pos - n.pos;
                     float32 width = n.width * 0.5f;
                     math::NkVec2f normal = dir.Normalized().Normal() * width;
@@ -227,7 +229,6 @@ namespace nkentseu {
             }
 
             //RENDU DES FEUILLES
-            uint64 i = 0;
             mLeafVertex.SetPrimitiveType(renderer::NkPrimitiveType::NK_TRIANGLES);
             mLeafVertex.Clear();
             mLeafVertex.Resize(6 * (uint32)mLeaves.Size());
@@ -246,13 +247,11 @@ namespace nkentseu {
                 const math::NkVec2f p3 = attach.pos - nrmDir;
                 const math::NkVec2f p4 = attach.pos - nrmDir + dir;
 
-                uint8 factor = rand.Entre(97.f, 112.f);
-                math::NkColor col = rand.Entre(80.f, 81.f) == 80.05f ?  mConfig.leafColor : math::NkColor{19, 97, 42, 255};
-
-                const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
-                const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
-                const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
-                const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
+                math::NkColor col = mleavesCol[k];
+                const renderer::NkVertex q1 = {p1.x, p1.y, 0.f, vMin, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
+                const renderer::NkVertex q2 = {p2.x, p2.y, 1.f, vMin, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
+                const renderer::NkVertex q3 = {p3.x, p3.y, 0.f, vMax, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
+                const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax, (uint8)col.r, (uint8)col.g, (uint8)col.b, (uint8)col.a};
 
                 const uint32 o = 6 * k;
                 mLeafVertex[o + 0] = q1;
@@ -274,6 +273,31 @@ namespace nkentseu {
         void Tree::DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st) {
             st.texture = &mleafTex;
             rd.Draw(mLeafVertex, st);
+        }
+
+        void Tree::ComputeLeavesColors (Alea& rand) {
+            for (int i = 0; i < 6 * (uint32)mLeaves.Size(); i++) {
+                uint8 factor = rand.Entre(97.f, 112.f);
+                math::NkColor col = rand.Entre(80.f, 81.f) == 80.05f ?  mConfig.leafColor : math::NkColor{19, 97, 42, 255};
+                mleavesCol.PushBack(math::NkColor{(uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a});
+            }
+        }
+
+        bool Tree::LoadAsset(renderer::NkRenderTarget& rd, const char* path) {
+            leafImg.LoadFromFile(path);
+            if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
+                return true;
+            }
+            return false;
+        }
+        
+        void Tree::InitTree(renderer::NkRenderTarget& rd, Alea& rand, const char* path) {
+            if (!LoadAsset(rd, path)) {
+                logger.Error("[MISSION MANGUE] : echec de chargeent des assets de l'arbre");
+            }
+            Build({0.f, 0.f});
+            ComputeLeavesColors(rand);
+            InitializePhysicComponents();
         }
 
         //======================================================

@@ -255,8 +255,12 @@ namespace nkentseu {
                 const renderer::NkVertex q4 = {p4.x, p4.y, 1.f, vMax, (uint8)col.r, (uint8)factor, (uint8)col.b, (uint8)col.a};
 
                 const uint32 o = 6 * k;
-                mLeafVertex[o + 0] = q1;  mLeafVertex[o + 1] = q2;  mLeafVertex[o + 2] = q3;
-                mLeafVertex[o + 3] = q2;  mLeafVertex[o + 4] = q4;  mLeafVertex[o + 5] = q3;
+                mLeafVertex[o + 0] = q1;
+                mLeafVertex[o + 1] = q2;
+                mLeafVertex[o + 2] = q3;
+                mLeafVertex[o + 3] = q2;
+                mLeafVertex[o + 4] = q4;
+                mLeafVertex[o + 5] = q3;
                 ++k;
             }
         }

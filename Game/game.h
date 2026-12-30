@@ -34,8 +34,9 @@ namespace nkentseu {
                 ml1.GetCfg().intensity = 14.f;
                 ml1.GetCfg().position = {1500.f, 600.f};
                 ml1.GetCfg().scope = 500.f;
+                ml1.GetCfg().mitigation = 5.f;
                 
-                lune.GetCfg().color = {147, 162, 213, 10};
+                lune.GetCfg().color = {147, 162, 213, 30};
                 lune.GetCfg().mitigation = 7.f;
                 lune.GetCfg().direction = 1.2f;
                 lune.GetCfg().subdivision = 512.f;

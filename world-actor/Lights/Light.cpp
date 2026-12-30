@@ -83,7 +83,7 @@ namespace nkentseu {
         }
 
         void Light2D::DrawLigthMap(renderer::NkRenderTarget& tg, renderer::NkRenderTexture& tx, Light2D& l) { 
-            tx.Clear({33, 33, 33});
+            tx.Clear({33, 33, 33, 255});
             l.AddToLightmap(*tx.GetRenderer());
             tx.Display();
             

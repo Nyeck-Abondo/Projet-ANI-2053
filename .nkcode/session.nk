@@ -1,15 +1,15 @@
 nksession/2
-active 12
+active 1
 ui 0 1
 K host-clang
 F 49 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsWorld.h
-F 21 47 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 44 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
 F 17 4 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Projet-ANI-2053.jenga
 F 56 71 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.h
 F 137 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasApp.h
-F 41 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 14 57 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
 F 278 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKThreading/NkThread.h
-F 100 28 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.cpp
+F 85 37 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.cpp
 F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Targets/NkRenderTextureBackend.h
 F 68 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKPlatform/NkEndianness.h
 F 57 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKEvent/NkGraphicsEvent.h

@@ -12,6 +12,8 @@ namespace nkentseu {
                 logger.Error("echec de creation de la lightmap");
                 return false;
             }
+            uint32 id = mLightmap.GetColorTextureGPUId()
+            lune.GetLightTexture().SetGPUId(id);
             return true;
         }
         void MissionMangue::OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) {
@@ -37,7 +39,7 @@ namespace nkentseu {
             mT1.DrawTreeBody(Target(), st);
             mT1.DrawTreeLeaves(Target(), st);
             ml1.DrawLight(Target());
-            Light2D::DrawLigthMap(Target(), mL, lune);
+            Light2D::DrawLigthMap(Target(), mLightmap, lune);
         }
 
         void MissionMangue::OnTick(nkentseu::float32 deltaTime) {

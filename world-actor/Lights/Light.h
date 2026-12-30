@@ -18,7 +18,7 @@ namespace nkentseu {
 
         struct LightConfig {
             float32 mitigation = 2.09f;
-            float32 scope = 1500;
+            float32 scope = 15.f;
             float32 intensity = 20.f;
             math::NkColor color = {51, 107, 148, 240};
             int subdivision = 256;
@@ -35,6 +35,7 @@ namespace nkentseu {
         class Light2D {
             private:
             renderer::NkVertexArray vertices;
+            renderer::NkTexture mLightTex;
             LightConfig mCfg;
             
             public:
@@ -45,10 +46,15 @@ namespace nkentseu {
             float32 RayScope(int i, float32 begin, float32 end, const NkVector<math::NkSegment>& wall);
             renderer::NkVertex ComputeVertex(float32 begin, float32 end, int i, int j, float32 dist);
             void BuildLight(float32 begin, float32 end, const NkVector<math::NkSegment>& wall);
-            void DrawLight(renderer::NkRenderTarget& tg);
             
+            //dessin de la light
+            void DrawLight(renderer::NkRenderTarget& tg);
+            static void DrawLigthMap(renderer::NkRenderTarget& tg, renderer::NkRenderTexture& tex, Light2D& l);
+            void BuildDirectional(const NkVector<math::NkSegment>& wall);
+            void AddToLightmap(renderer::NkIRenderer2D& r);
             //getters
             LightConfig& GetCfg() { return mCfg; }
+            renderer::NkTexture& GetLightTexture() { return mLightTex; }
         };
 
     }

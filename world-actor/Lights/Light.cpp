@@ -43,6 +43,16 @@ namespace nkentseu {
             renderer::NkVertex v {pos.x, pos.y, 0, 0, c.r, c.g, c.b, c.a};
             return v;
         }
+        
+        void Light2D::AddToLightmap(renderer::NkIRenderer2D& r) {
+            const uint32 n = vertices.GetVertexCount();
+            if (n == 0) return;
+            static NkVector<uint32> idx;
+            idx.Resize(n);
+            for (uint32 i = 0; i < n; ++i) idx[i] = i;
+            r.SetBlendMode(renderer::NkBlendMode::NK_ADD);
+            r.DrawVertices(&vertices[0], n, &idx[0], n, nullptr);
+        }
 
         void Light2D::BuildLight(float32 begin, float32 end, const NkVector<math::NkSegment>& wall) {
             //calcul des SOMMETS
@@ -71,5 +81,63 @@ namespace nkentseu {
             st.blendMode = renderer::NkBlendMode::NK_ADD;
             tg.Draw(vertices, st);
         }
+
+        void Light2D::DrawLigthMap(renderer::NkRenderTarget& tg, renderer::NkRenderTexture& tx, Light2D& l) { 
+            tx.Clear({33, 33, 33});
+            l.AddToLightmap(*tx.GetRenderer());
+            tx.Display();
+            
+            //remplissage du tableau de vertices a la taille de l'ECRAN
+            renderer::NkVertexArray v(renderer::NkPrimitiveType::NK_TRIANGLE_STRIP);
+            v.Append({0.f, 0.f, 0.f, 0.f, 255, 255, 255, 255});
+            v.Append({1920.f, 0.f, 1.f, 0.f, 255, 255, 255, 255});
+            v.Append({0.f, 1080.f, 0.f, 1.f, 255, 255, 255, 255});
+            v.Append({1920.f, 1080.f, 1.f, 1.f, 255, 255, 255, 255});
+
+            renderer::NkRenderStates st;
+            st.blendMode = renderer::NkBlendMode::NK_MULTIPLY;
+            st.texture = &l.GetLightTexture();
+            tg.Draw(v, st);
+            l.DrawLight(tg);
+        }
+
+        void Light2D::BuildDirectional(const NkVector<math::NkSegment>& wall) {
+            const math::NkVec2f d = {math::NkCos(mCfg.direction), math::NkSin(mCfg.direction)};
+            const math::NkVec2f p = {-d.y, d.x};           // perpendiculaire
+            const math::NkVec2f centre = {960.f, 540.f};
+            const float32 R = 1102.f;                      // demi-diagonale de l'écran
+            const auto c = mCfg.color;
+
+            auto origine = [&] (int i) {
+                return centre - d * R + p * (-R + 2.f * R * i / mCfg.subdivision);
+            };
+            auto impact = [&] (const math::NkVec2f& o) {
+                float32 best = 2.f * R;
+                for (int k = 0; k < wall.Size() && mCfg.shadow; k++) {
+                    math::NkVec2f s = wall[k].points[1] - wall[k].points[0];
+                    math::NkVec2f w = wall[k].points[0] - o;
+                    float32 det = d.x * s.y - d.y * s.x;
+                    if (math::NkFabs(det) < 1.e-6f) continue;
+                    float32 dist = (w.x * s.y - w.y * s.x) / det;
+                    float32 u = (w.x * d.y - w.y * d.x) / det;
+                    if (dist > 0.f && u >= 0.f && u <= 1.f) best = math::NkMin(best, dist);
+                }
+                return o + d * best;
+            };
+            auto ajouter = [&] (const math::NkVec2f& q) {
+                vertices.Append({q.x, q.y, 0, 0, c.r, c.g, c.b, c.a});
+            };
+
+            vertices.Clear();
+            vertices.SetPrimitiveType(renderer::NkPrimitiveType::NK_TRIANGLES);
+            math::NkVec2f o0 = origine(0), h0 = impact(o0);
+            for (int i = 1; i <= mCfg.subdivision; i++) {
+                math::NkVec2f o1 = origine(i), h1 = impact(o1);
+                ajouter(o0); ajouter(h0); ajouter(h1);
+                ajouter(o0); ajouter(h1); ajouter(o1);
+                o0 = o1; h0 = h1;
+            }
+        }
+
     }
 }

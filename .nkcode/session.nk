@@ -1,18 +1,19 @@
 nksession/2
-active 7
+active 12
 ui 0 1
 K host-clang
 F 49 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsWorld.h
-F 33 13 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 21 47 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
 F 17 4 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Projet-ANI-2053.jenga
-F 5 9 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.h
-F 40 13 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
-F 217 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasApp.h
-F 48 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Targets/NkRenderWindow.h
-F 153 5 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
-F 247 67 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
-F 124 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKContainers/Sequential/NkVector.h
-F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/WorldActor.jenga
+F 56 71 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.h
+F 137 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasApp.h
+F 41 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
 F 278 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKThreading/NkThread.h
-F 68 22 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.cpp
-F 305 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkParticules2D.h
+F 100 28 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Lights/Light.cpp
+F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Targets/NkRenderTextureBackend.h
+F 68 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKPlatform/NkEndianness.h
+F 57 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKEvent/NkGraphicsEvent.h
+F 245 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKPlatform/NkCGXDetect.h
+F 204 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
+F 32 41 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Targets/NkRenderTarget.h
+F 58 50 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h

@@ -56,7 +56,7 @@ namespace nkentseu {
             uint32 maxNode = 1100;
             math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
             float32 thresholdWidth = 0.02f;
-            math::NkColor branchColor = {107, 64, 9};
+            math::NkColor branchColor = {59, 26, 2};
             float32 restStiffness = 60.f;      // raideur de rappel au niveau du tronc (1/s²)
             float32 restLevelRatio = 0.4f;
 

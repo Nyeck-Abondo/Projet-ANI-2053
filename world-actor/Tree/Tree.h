@@ -1,5 +1,9 @@
 #pragma once
 
+#define VENT_MIN -25.f
+#define VENT_MAX 25.f
+#define PERIODE 60.f
+
 #include "NKMath/NKMath.h"
 #include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
 #include "NKCanvas/Renderer/Resources/NkTexture.h"
@@ -99,6 +103,7 @@ namespace nkentseu {
             physics::NkParticules2D mParts2D;
             NkVector<math::NkVec2f> mRestCentre;
             NkVector<float32> mRestK;
+            float32 mWindTime = 0.f;
 
             public:
             Tree (uint32 graine = 0)
@@ -137,6 +142,7 @@ namespace nkentseu {
             * Elle se lance après la première construction géométrique de l'arbre
             */
             void InitializePhysicComponents();
+            void AnimateWind(float32 dt);
             void UpdateGeomtrie(float32 dt);
             physics::NkReglagesP2D& ParticlesSettings() { return mParts2D.reglages; }
 

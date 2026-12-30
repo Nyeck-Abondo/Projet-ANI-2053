@@ -290,7 +290,7 @@ namespace nkentseu {
             }
             return false;
         }
-        
+
         void Tree::InitTree(renderer::NkRenderTarget& rd, Alea& rand, const char* path) {
             if (!LoadAsset(rd, path)) {
                 logger.Error("[MISSION MANGUE] : echec de chargeent des assets de l'arbre");
@@ -303,6 +303,15 @@ namespace nkentseu {
         //======================================================
         //PHASE 3 : PHYSIQUE DE L'ARBRE
         //======================================================
+
+        void Tree::AnimateWind(float32 dt) {
+            mWindTime += dt;
+            if (mWindTime >= PERIODE) mWindTime -= PERIODE;
+
+            const float32 a = 6.2831853f * (mWindTime + (float32)(seed % 60)) / PERIODE;
+            const float32 rafale = 0.5f * math::NkSin(5.f * a) + 0.3f * math::NkSin(13.f * a) + 0.2f * math::NkSin(29.f * a);
+            mParts2D.reglages.vent = VENT_MIN + (VENT_MAX - VENT_MIN) * (0.5f + 0.5f * rafale);
+        }
 
         void Tree::InitializePhysicComponents() {
             mParts2D.Vider();

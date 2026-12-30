@@ -12,8 +12,9 @@ namespace nkentseu {
                 logger.Error("echec de creation de la lightmap");
                 return false;
             }
-            uint32 id = mLightmap.GetColorTextureGPUId()
-            lune.GetLightTexture().SetGPUId(id);
+            Light2D& lune = mLights["lune"];
+            uint32 id = mLightmap.GetColorTextureGPUId();
+            mtex.SetGPUId(id);
             return true;
         }
         void MissionMangue::OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) {
@@ -35,17 +36,21 @@ namespace nkentseu {
             world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
             world.Scale(math::NkVec2f(100.f, -100.f));
             renderer::NkRenderStates st(world);
+            Light2D& lune = mLights["lune"];
+            Light2D& ml1 = mLights["spot"];
 
             mT1.DrawTreeBody(Target(), st);
             mT1.DrawTreeLeaves(Target(), st);
             ml1.DrawLight(Target());
-            Light2D::DrawLigthMap(Target(), mLightmap, lune);
+            Light2D::DrawLigthMap(Target(), mLightmap, mtex, mLights);
         }
 
         void MissionMangue::OnTick(nkentseu::float32 deltaTime) {
             if (mSplah.Avancer(deltaTime)) {
                 return;   
             }
+            Light2D& lune = mLights["lune"];
+            Light2D& ml1 = mLights["spot"];
             const auto sz = Target().GetSize();
             renderer::NkTransform world;
             world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
@@ -58,9 +63,10 @@ namespace nkentseu {
                         st.transform.TransformPoint(s.points[1]) });
                 }
                 LightConfig& cfg = ml1.GetCfg();
-                lune.BuildDirectional(murs);
-                ml1.BuildLight(cfg.direction - cfg.opening * 0.5f,
-                cfg.direction + cfg.opening * 0.5f, murs);
+                lune.BuildLight(murs);
+                //ml1.BuildLight(murs, cfg.direction - cfg.opening * 0.5f,
+                //cfg.direction + cfg.opening * 0.5f);
+                mT1.AnimateWind(deltaTime);
                 mT1.UpdateGeomtrie(deltaTime);
                 mT1.GenerateRenderData(mRand);
             });

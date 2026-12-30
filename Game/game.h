@@ -14,12 +14,14 @@ namespace nkentseu {
         class MissionMangue : public renderer::NkCanvasGuiApp {
             private:
             renderer::NkCanvasSplash mSplah;
-            Light2D ml1, lune;
+            
             NkVector<math::NkSegment> mseg;
             world::Tree mT1;
             world::Alea mRand;
             threading::NkThread mPhysicThread;
             renderer::NkRenderTexture mLightmap;
+            NkUnorderedMap<NkString, Light2D> mLights;
+            renderer::NkTexture mtex;
             
             public:
 
@@ -30,17 +32,24 @@ namespace nkentseu {
                 Config().fenetre.fullscreen    =    true;
                 Config().centered              =    true;
                 
-                ml1.GetCfg().opening = 6.28f;
-                ml1.GetCfg().intensity = 14.f;
-                ml1.GetCfg().position = {1500.f, 600.f};
-                ml1.GetCfg().scope = 500.f;
-                ml1.GetCfg().mitigation = 5.f;
+                //mLights.Emplace("spot");
+                mLights.Emplace("lune");
+                //Light2D& ml1 = mLights["spot"];
+                Light2D& lune = mLights["lune"];
                 
-                lune.GetCfg().color = {147, 162, 213, 30};
+                // ml1.GetCfg().opening = 6.28f;
+                // ml1.GetCfg().intensity = 1.09f;
+                // ml1.GetCfg().position = {1100.f, 650.f};
+                // ml1.GetCfg().scope = 800.f;
+                // ml1.GetCfg().mitigation = 9.f;
+                // ml1.GetCfg().color = {255, 225, 145, 100};
+                
+                lune.GetCfg().type = LightType::DIRECTION;
+                lune.GetCfg().color = {90, 91, 94, 10};
                 lune.GetCfg().mitigation = 7.f;
                 lune.GetCfg().direction = 1.2f;
                 lune.GetCfg().subdivision = 512.f;
-                lune.GetCfg().intensity = 0.5f;
+                lune.GetCfg().intensity = 4.f;
             }
 
             bool OnGuiInit() override;

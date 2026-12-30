@@ -1,5 +1,5 @@
 # jcdb/1  Jenga Compilation DataBase
-compiler	C:/Users/emile/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin\clang++.exe
+compiler	C:\Users\emile\AppData\Local\Programs\NKCode\tools\compilers\llvm-mingw\bin\clang++.exe
 msvc	0
 project	World-actor
 dir	E:\All Github\Github\NV 2\Projet-ANI-2053\world-actor

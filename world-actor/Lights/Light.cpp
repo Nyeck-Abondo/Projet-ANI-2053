@@ -39,11 +39,12 @@ namespace nkentseu {
                 fade = fade * fade * (3.f - 2.f * fade);
             }
 
-            c.a = mCfg.color.a * math::NkPow(1.f - t, mCfg.mitigation) * fade;
+            float32 a = mCfg.color.a * mCfg.intensity * math::NkPow(1.f - t, mCfg.mitigation) * fade;
+            c.a = (uint8)math::NkMin(a, 255.f);
             renderer::NkVertex v {pos.x, pos.y, 0, 0, c.r, c.g, c.b, c.a};
             return v;
         }
-        
+
         void Light2D::AddToLightmap(renderer::NkIRenderer2D& r) {
             const uint32 n = vertices.GetVertexCount();
             if (n == 0) return;
@@ -54,7 +55,11 @@ namespace nkentseu {
             r.DrawVertices(&vertices[0], n, &idx[0], n, nullptr);
         }
 
-        void Light2D::BuildLight(float32 begin, float32 end, const NkVector<math::NkSegment>& wall) {
+        void Light2D::BuildLight(const NkVector<math::NkSegment>& wall, float32 begin, float32 end) {
+            if (mCfg.type == LightType::DIRECTION) {
+                BuildDirectional(wall);
+                return;
+            }
             //calcul des SOMMETS
             vertices.Clear();
             vertices.SetPrimitiveType(renderer::NkPrimitiveType::NK_TRIANGLES);
@@ -82,11 +87,13 @@ namespace nkentseu {
             tg.Draw(vertices, st);
         }
 
-        void Light2D::DrawLigthMap(renderer::NkRenderTarget& tg, renderer::NkRenderTexture& tx, Light2D& l) { 
-            tx.Clear({33, 33, 33, 255});
-            l.AddToLightmap(*tx.GetRenderer());
+        void Light2D::DrawLigthMap(renderer::NkRenderTarget& tg, renderer::NkRenderTexture& tx, renderer::NkTexture& tex, NkUnorderedMap<NkString, Light2D>& ls) { 
+            tx.Clear({105, 105, 105, 10});
+            for (auto& [nom, li] : ls) {
+                li.AddToLightmap(*tx.GetRenderer());
+            }
             tx.Display();
-            
+
             //remplissage du tableau de vertices a la taille de l'ECRAN
             renderer::NkVertexArray v(renderer::NkPrimitiveType::NK_TRIANGLE_STRIP);
             v.Append({0.f, 0.f, 0.f, 0.f, 255, 255, 255, 255});
@@ -96,9 +103,11 @@ namespace nkentseu {
 
             renderer::NkRenderStates st;
             st.blendMode = renderer::NkBlendMode::NK_MULTIPLY;
-            st.texture = &l.GetLightTexture();
+            st.texture = &tex;
             tg.Draw(v, st);
-            l.DrawLight(tg);
+            for (auto& [nom, li] : ls) {
+                li.DrawLight(tg);
+            }
         }
 
         void Light2D::BuildDirectional(const NkVector<math::NkSegment>& wall) {
@@ -106,8 +115,8 @@ namespace nkentseu {
             const math::NkVec2f p = {-d.y, d.x};           // perpendiculaire
             const math::NkVec2f centre = {960.f, 540.f};
             const float32 R = 1102.f;                      // demi-diagonale de l'écran
-            const auto c = mCfg.color;
-
+            math::NkColor c = mCfg.color;
+            c.a = (uint8)math::NkMin(c.a * mCfg.intensity, 255.f);
             auto origine = [&] (int i) {
                 return centre - d * R + p * (-R + 2.f * R * i / mCfg.subdivision);
             };

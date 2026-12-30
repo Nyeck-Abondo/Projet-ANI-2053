@@ -3,6 +3,7 @@
 #include "NKCore/NKCore.h"
 #include "NKMath/NKMath.h"
 #include "NKCanvas/Renderer/Targets/NkRenderTexture.h"
+#include "NKContainers/Associative/NkUnorderedMap.h"
 #include "NKCanvas/Renderer/Core/NkVertexArray.h"
 
 namespace nkentseu {
@@ -19,7 +20,7 @@ namespace nkentseu {
         struct LightConfig {
             float32 mitigation = 2.09f;
             float32 scope = 15.f;
-            float32 intensity = 20.f;
+            float32 intensity = 1.f;
             math::NkColor color = {51, 107, 148, 240};
             int subdivision = 256;
             int ring = 12;
@@ -35,26 +36,24 @@ namespace nkentseu {
         class Light2D {
             private:
             renderer::NkVertexArray vertices;
-            renderer::NkTexture mLightTex;
             LightConfig mCfg;
             
             public:
-            Light2D() = default;
+            Light2D() {}
             Light2D(LightConfig& cfg) : mCfg(cfg) {} 
             ~Light2D() {}
 
             float32 RayScope(int i, float32 begin, float32 end, const NkVector<math::NkSegment>& wall);
             renderer::NkVertex ComputeVertex(float32 begin, float32 end, int i, int j, float32 dist);
-            void BuildLight(float32 begin, float32 end, const NkVector<math::NkSegment>& wall);
+            void BuildLight(const NkVector<math::NkSegment>& wall, float32 begin = 0.f, float32 end = 0.f);
             
             //dessin de la light
             void DrawLight(renderer::NkRenderTarget& tg);
-            static void DrawLigthMap(renderer::NkRenderTarget& tg, renderer::NkRenderTexture& tex, Light2D& l);
+            static void DrawLigthMap(renderer::NkRenderTarget& tg, renderer::NkRenderTexture& tx, renderer::NkTexture& tex, NkUnorderedMap<NkString, Light2D>& ls);
             void BuildDirectional(const NkVector<math::NkSegment>& wall);
             void AddToLightmap(renderer::NkIRenderer2D& r);
             //getters
             LightConfig& GetCfg() { return mCfg; }
-            renderer::NkTexture& GetLightTexture() { return mLightTex; }
         };
 
     }

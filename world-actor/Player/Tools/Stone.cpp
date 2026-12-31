@@ -47,5 +47,26 @@ namespace nkentseu {
             physics::NkRigidBody& r = *PhyWorld.GetBody(mBodyId);
             r.ApplyImpulse({dir.x, dir.y, 0.f});
         }
+        
+        bool Stone::Vanished(float32 dt, uint32 ground) {
+            static float32 count = 0.f;
+            //si le caillou a touche le sol il commence a disparaitre
+            for (auto& c : PhyWorld.ContactEnter()) {
+                if (c.trigger == mBodyId && c.other == ground) {
+                    mTouchGround = true;
+                }
+            }
+            if (mTouchGround) {
+                // on commence la reduction de l'Opacite
+                count += dt;
+                uint8 a = mSprite.GetColor().a;
+                a -= (uint8)count;
+                mSprite.SetColor({104, 104, 105, a});
+                if (a == 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }

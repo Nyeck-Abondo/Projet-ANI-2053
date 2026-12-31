@@ -2,6 +2,8 @@
 #ifndef __NKENTSEU_STONE_H__
 #define __NKENTSEU_STONE_H__
 
+#define VANISH_TIME 5.f
+
 #include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
 #include "NKCanvas/Renderer/Resources/NkSprite.h"
 #include "NKCanvas/Renderer/Core/NkVertexArray.h"
@@ -21,6 +23,7 @@ namespace nkentseu {
                 void Draw(renderer::NkRenderTarget& tg);
                 void IniPhysicCoponent();
                 void ComputeImpulse(math::NkVec2f dir, float32 intensity);
+                bool Vanished(float32 dt, uint32 ground);
     
                 //Getters
                 renderer::NkTexture& GetTexture() { return mTex; }
@@ -40,6 +43,7 @@ namespace nkentseu {
                 uint32 mBodyId;
                 physics::NkBodyDef mDef;
                 bool attached = true;
+                bool mTouchGround = false;
         };
 
     }

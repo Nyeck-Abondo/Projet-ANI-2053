@@ -20,7 +20,7 @@ namespace nkentseu {
                 bool LoadAssets(renderer::NkRenderTarget& tg);
                 void Draw(renderer::NkRenderTarget& tg);
                 void IniPhysicCoponent();
-                void ResetPosition();
+                void ComputeImpulse(math::NkVec2f dir, float32 intensity);
     
                 //Getters
                 renderer::NkTexture& GetTexture() { return mTex; }
@@ -28,6 +28,10 @@ namespace nkentseu {
     
                 //setters
                 void Detach() { attached = false; }
+                void SetPosition(math::NkVec2f pos) {
+                    physics::NkRigidBody& r = *PhyWorld.GetBody(mBodyId);
+                    r.position = {pos.x, pos.y, 0.f};
+                }
 
             private:
                 renderer::NkTexture mTex;

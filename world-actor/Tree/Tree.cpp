@@ -151,6 +151,30 @@ namespace nkentseu {
             }
         }
 
+        void Tree::SetMangoes(Alea& rand) {
+            NkVector<math::NkVec2u> places;
+            for (int i = 0; i < mBranches.Size(); i++) {
+                Branch& br = mBranches[i];
+                if (br.level < mConfig.minLevel) {
+                    continue;
+                }
+                for (uint32 j = 0; j < br.nodes.Size(); j++) {
+                    places.PushBack({(uint32)i, j});
+                }
+            }
+            uint32 nbPlace = places.Size() - 1;
+            for (int j = 0; j < mConfig.nbMangoes && places.Size() > 0; j++) {
+                uint32 b = rand.Entre(0, places.size() - 1);
+                math::NkVec2u p = places[b];
+                math::NkVec2f v = mBranches[p.x].nodes[p.y].pos;
+                game::Mangoes m(v);
+                m.SetAnchorId(p);
+                mMangoes.PushBack(m);
+                places[b] = places.Back();
+                places.PopBack();
+            }
+        }
+
         void Tree::LeavesOnBranch(uint32 branch, NkVector<uint32>& leavesId) {
             for (int i = 0; i < mLeaves.Size(); i++) {
                 if(mLeaves[i].anchor.branch == branch)
@@ -160,15 +184,20 @@ namespace nkentseu {
 
 
         void Tree::Build(const math::NkVec2f& base) {
-            // 1. Repartir de zéro : Build peut être appelée plusieurs fois
-            mBranches.Clear();   // nom à vérifier dans NkVector
+            // Repartir de zéro : Build peut être appelée plusieurs fois
+            mBranches.Clear();
             mLeaves.Clear();
+            for (auto& m: mMangoes) {
+                PhyWorld.DestroyBody(m.GetBodyId());
+            }
+            mMangoes.Clear();
 
-            // 2. Deux flux aléatoires indépendants, dérivés de la même graine
+            // Deux flux aléatoires indépendants, dérivés de la même graine
             Alea growthRand(seed);
             Alea leavesRand(seed ^ 0xA5A5A5A5u);
+            Alea mangoesRand(seed ^ 0x55FF);
 
-            // 3. Le tronc : une branche de niveau 0, un seul nœud
+            // Le tronc : une branche de niveau 0, un seul nœud
             Node root;
             root.pos = base;
             root.width = mConfig.trunkWidth;
@@ -197,6 +226,7 @@ namespace nkentseu {
             }
 
             SetLeaves(leavesRand);
+            SetMangoes(mangoesRand);
         }
 
         //===========================================
@@ -209,6 +239,7 @@ namespace nkentseu {
             for (const auto& b : mBranches) {
                 const uint32 nbNode = b.nodes.Size();
                 mBranchVertex.EmplaceBack(renderer::NkPrimitiveType::NK_TRIANGLE_STRIP, nbNode * 2);
+
                 for (uint32 i = 0; i < nbNode; i++) {
                     renderer::NkVertexArray& va = mBranchVertex.Back();
                     // recuperation du noeud courant et de son Suivant
@@ -225,6 +256,7 @@ namespace nkentseu {
                     va[2 * i] = {pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a};
                     pos = n.pos - normal;
                     va[2 * i + 1] = {pos.x, pos.y, 0, 0, (uint8)c.r, (uint8)c.g, (uint8)c.b, (uint8)c.a};
+
                 }
             }
 
@@ -262,6 +294,15 @@ namespace nkentseu {
                 mLeafVertex[o + 5] = q3;
                 ++k;
             }
+
+            // POSITION DES MANGUES
+            for (auto& m : mMangoes) {
+                Branch& b = mBranches[m.GetAnchorId().x];
+                Node& attach = b.nodes[m.GetAnchorId().y];
+                math::NkVec2f pos = attach.pos;
+                m.SetPosition(pos);
+            }
+
         }
 
         void Tree::DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st) {
@@ -275,6 +316,14 @@ namespace nkentseu {
             rd.Draw(mLeafVertex, st);
         }
 
+        void Tree::DrawTree(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st, const renderer::NkTransform& monde) {
+            DrawTreeBody(rd, st);
+            DrawTreeLeaves(rd, st);
+            for (auto& m : mMangoes) {
+                m.Draw(rd, monde);
+            }
+        }
+
         void Tree::ComputeLeavesColors (Alea& rand) {
             for (int i = 0; i < 6 * (uint32)mLeaves.Size(); i++) {
                 uint8 factor = rand.Entre(97.f, 112.f);
@@ -285,17 +334,22 @@ namespace nkentseu {
 
         bool Tree::LoadAsset(renderer::NkRenderTarget& rd, const char* path) {
             leafImg.LoadFromFile(path);
-            if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
-                return true;
+            for (auto&  m : mMangoes) {
+                if (!game::Mangoes::LoadAssets(rd, m)) {
+                    return false;
+                }
             }
-            return false;
+            if (!mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
+                return false;
+            }
+            return true;
         }
 
         void Tree::InitTree(renderer::NkRenderTarget& rd, Alea& rand, const char* path) {
+            Build({0.f, 0.f});
             if (!LoadAsset(rd, path)) {
                 logger.Error("[MISSION MANGUE] : echec de chargeent des assets de l'arbre");
             }
-            Build({0.f, 0.f});
             ComputeLeavesColors(rand);
             InitializePhysicComponents();
         }
@@ -314,6 +368,10 @@ namespace nkentseu {
         }
 
         void Tree::InitializePhysicComponents() {
+            //Composants de la MANGUE
+            for (auto& m : mMangoes) {
+                m.IniPhysicCoponent();
+            }
             mParts2D.Vider();
             //Definiton des reglages
             mParts2D.reglages.vent = 17.5f;

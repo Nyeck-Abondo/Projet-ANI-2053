@@ -12,6 +12,7 @@
 #include "NKLogger/NkLog.h"
 #include "Growth.h"
 #include "Random.h"
+#include "Mangoes.h"
 
 namespace nkentseu {
 
@@ -72,6 +73,10 @@ namespace nkentseu {
             float32 maxRappel = 4.f;
             math::NkVec2f leafSize = {0.17f, 0.32f};
             math::NkColor leafColor = {34, 177, 76};
+            
+            //configuration des mangues par branches
+            uint32 nbMangoes = 10;
+            uint32 minMangoLevel = 2;
         };
 
         //resultat de la croissance
@@ -100,10 +105,12 @@ namespace nkentseu {
             bool texLoadedOnce;
 
             //physiques
-            physics::NkParticules2D mParts2D;
             NkVector<math::NkVec2f> mRestCentre;
             NkVector<float32> mRestK;
             float32 mWindTime = 0.f;
+            
+            //onjets de jeu
+            NkVector<game::Mangoes> mMangoes;
 
             public:
             Tree (uint32 graine = 0)
@@ -120,6 +127,7 @@ namespace nkentseu {
 
             //traitement geometrique des feuilles
             void SetLeaves(Alea& rand);
+            void SetMangoes(Alea& rand);
             void LeavesOnBranch(uint32 branch, NkVector<uint32>& leavesId);
 
             //contruciton
@@ -131,6 +139,7 @@ namespace nkentseu {
             void GenerateRenderData(Alea& rand);
             void DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
             void DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
+            void DrawTree(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st, const renderer::NkTransform& monde);
             bool LoadAsset(renderer::NkRenderTarget& rd, const char* path);
             void ComputeLeavesColors (Alea& rand);
             void InitTree(renderer::NkRenderTarget& rd, Alea& rand, const char* path);
@@ -144,7 +153,6 @@ namespace nkentseu {
             void InitializePhysicComponents();
             void AnimateWind(float32 dt);
             void UpdateGeomtrie(float32 dt);
-            physics::NkReglagesP2D& ParticlesSettings() { return mParts2D.reglages; }
 
             // setters
             void SetSeed(uint32 s) { seed = s; }
@@ -155,6 +163,7 @@ namespace nkentseu {
             NkVector<math::NkSegment>& GetTreeSegments() { return mTreeSegment; }
             const NkVector<Branch>& GetAllBranches() const { return mBranches; }
             const NkVector<Leaf>&   GetAllLeaves()   const { return mLeaves; }
+            NkVector<game::Mangoes>& GetAllMangoes() { return mMangoes; }
         };
 
     }

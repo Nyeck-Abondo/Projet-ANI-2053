@@ -55,7 +55,7 @@ namespace nkentseu {
             bool OnGuiInit() override;
             void OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) override;
             void OnTick(nkentseu::float32 deltaTime) override;
-            
+            bool OnKeyPress(const NkKeyPressEvent &event) override;
         };
     }
 

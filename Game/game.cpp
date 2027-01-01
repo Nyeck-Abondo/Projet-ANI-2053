@@ -39,8 +39,7 @@ namespace nkentseu {
             Light2D& lune = mLights["lune"];
             Light2D& ml1 = mLights["spot"];
 
-            mT1.DrawTreeBody(Target(), st);
-            mT1.DrawTreeLeaves(Target(), st);
+            mT1.DrawTree(Target(), st, world);
             ml1.DrawLight(Target());
             Light2D::DrawLigthMap(Target(), mLightmap, mtex, mLights);
         }
@@ -58,6 +57,7 @@ namespace nkentseu {
             renderer::NkRenderStates st(world);
             NkVector<math::NkSegment> murs = mseg;          // votre rectangle
             mPhysicThread.Start([&] (void*) {
+                PhyWorld.Step(deltaTime);
                 for (const auto& s : mT1.GetTreeSegments()) {
                     murs.PushBack({ st.transform.TransformPoint(s.points[0]),   // nom à adapter
                         st.transform.TransformPoint(s.points[1]) });
@@ -73,6 +73,15 @@ namespace nkentseu {
             if (mPhysicThread.Joinable()) {
                 mPhysicThread.Join();
             }
+        }
+        
+        bool MissionMangue::OnKeyPress(const NkKeyPressEvent &event) {
+            if (event.GetKey() == NkKey::NK_ESCAPE) {
+                mT1.GetAllMangoes()[0].Detach();
+                logger.Warn("MANGYE 0 DOIT TOMBER !!!");
+                return true;
+            }
+            return false;
         }
 
     }

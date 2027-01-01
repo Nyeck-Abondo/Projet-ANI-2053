@@ -1,77 +1,14 @@
-#include "game.h"
+#include "global.h"
 
-namespace nkentseu {
-
-    namespace game {
-
-        bool MissionMangue::OnGuiInit() {
-            mSplah.PoserJeu("Mission Mangue");
-            //chargements des assets
-            mT1.InitTree(Target(), mRand, "ressources/leaf.png");
-            if (!mligthmap.Create(*Target().GetRenderer(), 1920, 1080)) {
-                logger.Error("echec de creation de la lightmap");
-                return false;
-            }
-
-
-            uint32 id = mligthmap.GetColorTextureGPUId();
-            mlightTex.SetGPUId(id);
-            return true;
-        }
-        void MissionMangue::OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) {
-            const nkentseu::renderer::NkLayoutInfo& info = Layout();
-            if (!mSplah.Termine()) {
-                mSplah.Dessiner(
-                nkentseu::renderer::NkCanvasGuiApp::Gui().dl,
-                nkentseu::renderer::NkCanvasGuiApp::FontTitle(),
-                nkentseu::renderer::NkCanvasGuiApp::FontBody(),
-                nkentseu::renderer::NkCanvasGuiApp::FontSmall(),
-                {{0, 0}, nkentseu::renderer::NkCanvasGuiApp::Window().GetSize()}, LogoRihenTexId(),
-                LogoCompletRihenTexId()
-            );
-                return;
-            }
-
-            const auto sz = Target().GetSize();
-            renderer::NkTransform world;
-            world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
-            world.Scale(math::NkVec2f(100.f, -100.f));
-            renderer::NkRenderStates st(world);
-
-            mT1.DrawTreeBody(Target(), st);
-            mT1.DrawTreeLeaves(Target(), st);
-            Light2D::DrawLigthMap(Target(), mligthmap, ml1, mlightTex);
-        }
-
-        void MissionMangue::OnTick(nkentseu::float32 deltaTime) {
-            if (mSplah.Avancer(deltaTime)) {
-                return;   
-            }
-            ml1.GetCfg().type = LightType::CONE;
-            const auto sz = Target().GetSize();
-            renderer::NkTransform world;
-            world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
-            world.Scale(math::NkVec2f(100.f, -100.f));
-            renderer::NkRenderStates st(world);
-            NkVector<math::NkSegment> murs = mseg;          // votre rectangle
-            mPhysicThread.Start([&] (void*) {
-                for (const auto& s : mT1.GetTreeSegments()) {
-                    murs.PushBack({ st.transform.TransformPoint(s.points[0]),   // nom à adapter
-                        st.transform.TransformPoint(s.points[1]) });
-                }
-                LightConfig& cfg = ml1.GetCfg();
-                ml1.BuildLight(cfg.direction - cfg.opening * 0.5f,
-                cfg.direction + cfg.opening * 0.5f, murs);
-                mT1.UpdateGeomtrie(deltaTime);
-                mT1.GenerateRenderData(mRand);
-            });
-            if (mPhysicThread.Joinable()) {
-                mPhysicThread.Join();
-            }
-            mligthmap.Clear({59, 62, 69, 255});
-            ml1.DrawLight(mligthmap);
-            mligthmap.Display();
-        }
-
+namespace {
+    nkentseu::physics::NkPhysicsConfig MakePhyConfig() {
+        nkentseu::physics::NkPhysicsConfig cfg;
+        cfg.enable2D = true;
+        cfg.gravity = {0, -2.81f, 0.f};
+        cfg.velocityIters = 8;
+        return cfg;
     }
 }
+
+nkentseu::physics::NkPhysicsWorld PhyWorld{ MakePhyConfig() };
+nkentseu::physics::NkParticules2D mParts2D;

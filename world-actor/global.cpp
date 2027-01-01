@@ -11,4 +11,4 @@ namespace {
 }
 
 nkentseu::physics::NkPhysicsWorld PhyWorld{ MakePhyConfig() };
-nkentseu::physics::NkParticules2D mParts2D;
+nkentseu::physics::NkParticules2D allParts2D, mParts2D;

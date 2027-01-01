@@ -6,7 +6,7 @@ namespace nkentseu {
 
         Mangoes::Mangoes(math::NkVec2f pos) {
             mDef.position = {pos.x, pos.y, 0.f};
-            mDef.gravityScale = 0.35f;
+            mDef.gravityScale = 0.018f;
         }
 
         Mangoes::~Mangoes() {
@@ -41,7 +41,7 @@ namespace nkentseu {
         }
 
         void Mangoes::IniPhysicCoponent() {
-            mCollShape = collision::NkShape::Box2D({mDef.position.x, mDef.position.y}, {0.22f, 0.40f});
+            mCollShape = collision::NkShape::Box2D({mDef.position.x, mDef.position.y}, {0.3f, 0.4f});
             mBodyId = PhyWorld.CreateBody(mDef, mCollShape);
             logger.Warn("Creation d'une mangue 🥭");
         }

@@ -61,7 +61,7 @@ namespace nkentseu {
             NkVector<math::NkSegment> murs = mseg;
             mPhysicThread.Start([&] (void*) {
                 PhyWorld.Step(deltaTime);
-                allParts2D.Pas(deltaTime, &PhyWorld);
+                allParts2D.Pas(deltaTime,&PhyWorld);
                 for (const auto& s : mT1.GetTreeSegments()) {
                     murs.PushBack({ st.transform.TransformPoint(s.points[0]),
                         st.transform.TransformPoint(s.points[1]) });

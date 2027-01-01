@@ -60,9 +60,10 @@ namespace nkentseu {
             }
 
             //setters
-            NKENTSEU_INLINE void MoveHandles(math::NkVec2f m) {
-                mLeftHandle += m;
-                mRightHandle += m;
+            NKENTSEU_INLINE void Move(math::NkVec2f m) {
+                allParts2D.Translater(mBodyId, m);
+                allParts2D.Translater(mLeftSideId, m);
+                allParts2D.Translater(mRightSideId, m);
             }
             //getters
             NKENTSEU_INLINE math::NkVec2f& GetLefHandle() { return mLeftHandle; }

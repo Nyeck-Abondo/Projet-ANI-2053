@@ -44,6 +44,8 @@ namespace nkentseu {
                 
                 //getters
                 uint32& GetBodyId() { return mBodyId; }
+                bool& IsHiding() { return mHiding; }
+                bool& IsStanding() { return mStanding; }
 
             protected:
                 //gestion de la sprite d'images
@@ -64,6 +66,10 @@ namespace nkentseu {
                 //stats de jeu
                 uint32 mDetectScore;
                 uint32 mPoints;
+                
+                //actions du joueur
+                bool mHiding = false;
+                bool mStanding = true;
         };
 
     }

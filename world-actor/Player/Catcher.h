@@ -1,5 +1,7 @@
 #pragma once
 
+#define CATCHER_SPEED_LIMIT 13.0f
+
 #include "Player.h"
 
 namespace nkentseu {

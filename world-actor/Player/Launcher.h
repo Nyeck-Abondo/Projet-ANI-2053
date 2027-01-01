@@ -2,11 +2,19 @@
 #ifndef __NKENTSEU_LAUNCHER_H__
 #define __NKENTSEU_LAUNCHER_H__
 
+#define LAUNCHER_SPEED_LIMIT 15.0f
+
 #include "Player.h"
 
 namespace nkentseu {
     namespace game {
 
+        struct Stone {
+            physics::NkBodyDef bodyDef;
+            collision::NkShape shape;
+            
+        };
+        
         class Launcher : public Player {
             public:
             Launcher(math::NkVec2f pos) : Player(pos) {
@@ -39,6 +47,11 @@ namespace nkentseu {
                 mBodyId = PhyWorld.CreateBody(mPlayerDef, mCollShape);
                 logger.Warn("Creation du  joueur 1");
             }
+            
+            void SetThrowIntesity(float32 i) { mThrowIntensity = i; }
+            
+            private:
+            float32 mThrowIntensity;
         };
 
     }

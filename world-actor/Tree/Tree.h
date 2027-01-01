@@ -1,10 +1,15 @@
 #pragma once
 
+#define VENT_MIN -25.f
+#define VENT_MAX 25.f
+#define PERIODE 60.f
+
 #include "NKMath/NKMath.h"
 #include "NKCanvas/Renderer/Targets/NkRenderWindow.h"
 #include "NKCanvas/Renderer/Resources/NkTexture.h"
 #include "NKCanvas/Renderer/Core/NkVertexArray.h"
 #include "NKPhysics/NKPhysics.h"
+#include "NKLogger/NkLog.h"
 #include "Growth.h"
 #include "Random.h"
 
@@ -55,7 +60,7 @@ namespace nkentseu {
             uint32 maxNode = 1100;
             math::NkVec2f attraction = math::NkVec2f(0.f, 0.02f);
             float32 thresholdWidth = 0.02f;
-            math::NkColor branchColor = {107, 64, 9};
+            math::NkColor branchColor = {59, 26, 2};
             float32 restStiffness = 60.f;      // raideur de rappel au niveau du tronc (1/s²)
             float32 restLevelRatio = 0.4f;
 
@@ -88,6 +93,8 @@ namespace nkentseu {
             //Rendu
             renderer::NkTexture mleafTex;
             NkVector<renderer::NkVertexArray> mBranchVertex;
+            NkVector<math::NkSegment> mTreeSegment;
+            NkVector<math::NkColor> mleavesCol;
             renderer::NkVertexArray mLeafVertex;
             NkImage leafImg;
             bool texLoadedOnce;
@@ -96,6 +103,7 @@ namespace nkentseu {
             physics::NkParticules2D mParts2D;
             NkVector<math::NkVec2f> mRestCentre;
             NkVector<float32> mRestK;
+            float32 mWindTime = 0.f;
 
             public:
             Tree (uint32 graine = 0)
@@ -116,17 +124,16 @@ namespace nkentseu {
 
             //contruciton
             void Build(const math::NkVec2f& base);
+            void AddSegments(math::NkVec2f a, math::NkVec2f b) {
+                mTreeSegment.PushBack({a, b});
+            }
             //Rendu de l'Arbre
             void GenerateRenderData(Alea& rand);
             void DrawTreeBody(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
             void DrawTreeLeaves(renderer::NkRenderTarget& rd, renderer::NkRenderStates& st);
-            bool LoadAsset(renderer::NkRenderTarget& rd, const char* path) {
-                leafImg.LoadFromFile(path);
-                if (mleafTex.LoadFromImage(*rd.GetRenderer(), leafImg)) {
-                    return true;
-                }
-                return false;
-            }
+            bool LoadAsset(renderer::NkRenderTarget& rd, const char* path);
+            void ComputeLeavesColors (Alea& rand);
+            void InitTree(renderer::NkRenderTarget& rd, Alea& rand, const char* path);
 
             //Physique de l'Arbre
             /**
@@ -135,6 +142,7 @@ namespace nkentseu {
             * Elle se lance après la première construction géométrique de l'arbre
             */
             void InitializePhysicComponents();
+            void AnimateWind(float32 dt);
             void UpdateGeomtrie(float32 dt);
             physics::NkReglagesP2D& ParticlesSettings() { return mParts2D.reglages; }
 
@@ -144,6 +152,7 @@ namespace nkentseu {
 
             //getters
             uint32 GetSeed() const { return seed; }
+            NkVector<math::NkSegment>& GetTreeSegments() { return mTreeSegment; }
             const NkVector<Branch>& GetAllBranches() const { return mBranches; }
             const NkVector<Leaf>&   GetAllLeaves()   const { return mLeaves; }
         };

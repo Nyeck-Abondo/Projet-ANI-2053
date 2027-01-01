@@ -1,54 +1,79 @@
-#pragma once
-
-#include "../world-actor/Tree/Tree.h"
-#include "NKCanvas/App/NkCanvasGuiApp.h"
-#include "NKCanvas/App/NkCanvasSplash.h"
-#include "NKThreading/NkThreadPool.h"
-#include "NKThreading/NkThread.h"
-#include "../world-actor/Player/Catcher.h"
-#include "../world-actor/Player/Launcher.h"
+#include "game.h"
 
 namespace nkentseu {
 
     namespace game {
 
-        class MissionMangue : public renderer::NkCanvasGuiApp {
-            private:
-            renderer::NkCanvasSplash mSplah;
-            world::Tree mArbre;
-            world::Alea mRand;
-            threading::NkThread mPhysicThread;
-            threading::NkThread mRenderThread;
-            
-            //Test du player avec le sol
-            Launcher mP1;
-            physics::NkRigidBody mGroud;
-            uint32 mGroundId;
-            physics::NkBodyDef gDef;
-            collision::NkShape gShape;
-
-            public:
-
-            MissionMangue(): mArbre(-1), mP1({800, 900}) {
-                Config().height        =    1080;
-                Config().width         =    1920;
-                Config().resizable     =    false;
-                Config().fenetre.fullscreen    =    true;
-                Config().centered              =    true;
-                
-                gDef.type = physics::NkBodyType::DYNAMIC;
-                gDef.position = {96.f, 1000.f, 0};
-                gDef.flags = physics::NkBodyFlags::NK_BODY_NO_GRAVITY | physics::NkBodyFlags::NK_BODY_FIXED_ROT;
-                gShape = collision::NkShape::Box2D({960.f, 15.f}, {960.f, 50.f});
-                mGroundId = PhyWorld.CreateBody(gDef, gShape);
+        bool MissionMangue::OnGuiInit() {
+            mSplah.PoserJeu("Mission Mangue");
+            //chargements des assets
+            mT1.InitTree(Target(), mRand, "ressources/leaf.png");
+            if (!mLightmap.Create(*Target().GetRenderer(), 1920, 1080)) {
+                logger.Error("echec de creation de la lightmap");
+                return false;
+            }
+            Light2D& lune = mLights["lune"];
+            uint32 id = mLightmap.GetColorTextureGPUId();
+            mtex.SetGPUId(id);
+            return true;
+        }
+        void MissionMangue::OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) {
+            const nkentseu::renderer::NkLayoutInfo& info = Layout();
+            if (!mSplah.Termine()) {
+                mSplah.Dessiner(
+                nkentseu::renderer::NkCanvasGuiApp::Gui().dl,
+                nkentseu::renderer::NkCanvasGuiApp::FontTitle(),
+                nkentseu::renderer::NkCanvasGuiApp::FontBody(),
+                nkentseu::renderer::NkCanvasGuiApp::FontSmall(),
+                {{0, 0}, nkentseu::renderer::NkCanvasGuiApp::Window().GetSize()}, LogoRihenTexId(),
+                LogoCompletRihenTexId()
+            );
+                return;
             }
 
-            bool OnGuiInit() override;
-            void OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) override;
-            void OnTick(nkentseu::float32 deltaTime) override;
-            
-        };
+            const auto sz = Target().GetSize();
+            renderer::NkTransform world;
+            world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
+            world.Scale(math::NkVec2f(100.f, -100.f));
+            renderer::NkRenderStates st(world);
+            Light2D& lune = mLights["lune"];
+            Light2D& ml1 = mLights["spot"];
+
+            mT1.DrawTreeBody(Target(), st);
+            mT1.DrawTreeLeaves(Target(), st);
+            ml1.DrawLight(Target());
+            Light2D::DrawLigthMap(Target(), mLightmap, mtex, mLights);
+        }
+
+        void MissionMangue::OnTick(nkentseu::float32 deltaTime) {
+            if (mSplah.Avancer(deltaTime)) {
+                return;   
+            }
+            Light2D& lune = mLights["lune"];
+            Light2D& ml1 = mLights["spot"];
+            const auto sz = Target().GetSize();
+            renderer::NkTransform world;
+            world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
+            world.Scale(math::NkVec2f(100.f, -100.f));
+            renderer::NkRenderStates st(world);
+            NkVector<math::NkSegment> murs = mseg;          // votre rectangle
+            mPhysicThread.Start([&] (void*) {
+                for (const auto& s : mT1.GetTreeSegments()) {
+                    murs.PushBack({ st.transform.TransformPoint(s.points[0]),   // nom à adapter
+                        st.transform.TransformPoint(s.points[1]) });
+                }
+                LightConfig& cfg = ml1.GetCfg();
+                lune.BuildLight(murs);
+                //ml1.BuildLight(murs, cfg.direction - cfg.opening * 0.5f,
+                //cfg.direction + cfg.opening * 0.5f);
+                mT1.AnimateWind(deltaTime);
+                mT1.UpdateGeomtrie(deltaTime);
+                mT1.GenerateRenderData(mRand);
+            });
+            if (mPhysicThread.Joinable()) {
+                mPhysicThread.Join();
+            }
+        }
+
     }
-
-
 }

@@ -52,10 +52,10 @@ namespace nkentseu {
         void Launcher::RunToRight(renderer::NkRenderTarget& tg, float32 dt) {
             static int32 i = 0;
             elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
             if (elapsed >= mPeriod) {
                 math::NkRect2i r = {190 + 216 * i, 388,  99, 112};
                 mSprite.SetTextureRect(r);
-                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
@@ -63,6 +63,9 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            b->position.x += 15.f;
+            mHiding = false;
+            mStanding = false;
             tg.Draw(mSprite);
         }
 
@@ -73,10 +76,10 @@ namespace nkentseu {
         void Launcher::WalkToLeft(renderer::NkRenderTarget& tg, float32 dt) {
             static int32 i = 0;
             elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
             if (elapsed >= mWalkPeriod) {
                 math::NkRect2i r = {203 + 216 * i,  17,  75, 117};
                 mSprite.SetTextureRect(r);
-                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
@@ -84,16 +87,22 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            b->position.x -= 5.f;
+            if (b->linearVelocity.x <= -20.0f) {
+                b->linearVelocity.x = -20.0f;
+            }
+            mHiding = false;
+            mStanding = false;
             tg.Draw(mSprite);
         }
 
         void Launcher::WalkToRight(renderer::NkRenderTarget& tg, float32 dt) {
             static int32 i = 0;
             elapsed += dt;
+            physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
             if (elapsed >= mWalkPeriod) {
                 math::NkRect2i r = {201 + 216 * i, 141,  76, 118};
                 mSprite.SetTextureRect(r);
-                physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSprite.SetPosition({b->position.x, b->position.y});
                 i++;
                 elapsed = 0;
@@ -101,6 +110,9 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            b->position.x += 5.f;
+            mHiding = false;
+            mStanding = false;
             tg.Draw(mSprite);
         }
 
@@ -119,6 +131,8 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            mHiding = false;
+            mStanding = true;
             tg.Draw(mSpriteAction);
         }
 
@@ -131,11 +145,14 @@ namespace nkentseu {
                 physics::NkRigidBody* b = PhyWorld.GetBody(mBodyId);
                 mSpriteAction.SetPosition({b->position.x, b->position.y});
                 i++;
+                if (i == 4) {
+                    i = 4;
+                }
                 elapsed = 0;
             }
-            if (i == 4) {
-                i = 0;
-            }
+
+            mHiding = true;
+            mStanding = false;
             tg.Draw(mSpriteAction);
         }
 
@@ -150,9 +167,9 @@ namespace nkentseu {
                 i++;
                 elapsed = 0;
             }
-            if (i == 4) {
-                i = 0;
-            }
+
+            mHiding = true;
+            mStanding = false;
             tg.Draw(mSpriteAction);
         }
 
@@ -166,9 +183,9 @@ namespace nkentseu {
                 i--;
                 elapsed = 0;
             }
-            if (i == 0) {
-                i = 4;
-            }
+
+            mHiding = false;
+            mStanding = false;
             tg.Draw(mSpriteAction);
         }
 
@@ -186,6 +203,8 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            mHiding = false;
+            mStanding = false;
             tg.Draw(mSpriteAction);
         }
 
@@ -203,6 +222,8 @@ namespace nkentseu {
             if (i == 4) {
                 i = 0;
             }
+            mHiding = true;
+            mStanding = false;
             tg.Draw(mSpriteAction);
         }
 

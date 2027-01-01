@@ -1,4 +1,5 @@
 #include "NKPhysics/NKPhysics.h"
+#include "NKMath/NKMath.h"
 
 //==============================================
 // AUTEUR : NYECK ABONDO
@@ -9,3 +10,4 @@
 //=================================================
 
 extern nkentseu::physics::NkPhysicsWorld PhyWorld;
+extern nkentseu::physics::NkParticules2D mParts2D;

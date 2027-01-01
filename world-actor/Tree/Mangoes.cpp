@@ -2,9 +2,11 @@
 
 namespace nkentseu {
     namespace game {
+        renderer::NkTexture Mangoes::mTex;
 
         Mangoes::Mangoes(math::NkVec2f pos) {
             mDef.position = {pos.x, pos.y, 0.f};
+            mDef.gravityScale = 0.35f;
         }
 
         Mangoes::~Mangoes() {
@@ -24,18 +26,22 @@ namespace nkentseu {
             return true;
         }
 
-        void Mangoes::Draw(renderer::NkRenderTarget& tg) {
+        void Mangoes::Draw(renderer::NkRenderTarget& tg, const renderer::NkTransform& monde) {
             physics::NkRigidBody& r = *PhyWorld.GetBody(mBodyId);
             if (attached) {
                 r.position = mDef.position;
             }
-            mSprite.SetPosition({r.position.x, r.position.y});
-            mSprite.SetColor({21, 133, 36, 255});
+            mSprite.SetPosition(monde.TransformPoint({r.position.x, r.position.y}));
+            const auto t = mTex.GetSize();
+            const float32 s = 50.f / (float32)t.y;
+            mSprite.SetScale({s, s});
+            mSprite.SetOrigin({t.x * 0.75f, 0.f});
+            mSprite.SetColor({175, 184, 28, 255});
             tg.Draw(mSprite);
         }
 
         void Mangoes::IniPhysicCoponent() {
-            mCollShape = collision::NkShape::Box2D({mDef.position.x, mDef.position.y}, {22.f, 40.f});
+            mCollShape = collision::NkShape::Box2D({mDef.position.x, mDef.position.y}, {0.22f, 0.40f});
             mBodyId = PhyWorld.CreateBody(mDef, mCollShape);
             logger.Warn("Creation d'une mangue 🥭");
         }

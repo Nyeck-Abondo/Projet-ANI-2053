@@ -18,21 +18,31 @@ namespace nkentseu {
                 ~Mangoes();
                 
                 static bool LoadAssets(renderer::NkRenderTarget& tg, Mangoes& m);
-                void Draw(renderer::NkRenderTarget& tg);
+                void Draw(renderer::NkRenderTarget& tg, const renderer::NkTransform& monde);
                 void IniPhysicCoponent();
                 
                 //Getters
                 renderer::NkTexture& GetTexture() { return mTex; }
                 physics::NkBodyDef& GetBodyDef() { return mDef; }
+                void SetPosition(math::NkVec2f p) {
+                    if (!attached) return;
+                    physics::NkRigidBody& r = *PhyWorld.GetBody(mBodyId);
+                    mDef.position = {p.x, p.y, 0.f};
+                    r.position = mDef.position;
+                }
+                math::NkVec2u& GetAnchorId() { return mAnchorId; }
+                uint32 GetBodyId() { return mBodyId; }
                 
                 //setters
                 void Detach() { attached = false; }
+                void SetAnchorId(math::NkVec2u id) { mAnchorId = id; }
 
             private:
                 static renderer::NkTexture mTex;
                 renderer::NkSprite mSprite;
                 collision::NkShape mCollShape;
                 uint32 mBodyId;
+                math::NkVec2u mAnchorId;
                 physics::NkBodyDef mDef;
                 bool attached = true;
         };

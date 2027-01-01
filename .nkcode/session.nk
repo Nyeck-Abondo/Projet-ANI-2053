@@ -1,16 +1,26 @@
 nksession/2
-active 11
+active 2
 ui 0 1
 K host-clang
 F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Random.h
-F 16 41 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Mangoes.h
-F 39 54 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Mangoes.cpp
+F 40 34 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Mangoes.h
+F 8 35 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Mangoes.cpp
 F 39 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/Renderer/Resources/NkSprite.h
-F 12 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/global.cpp
+F 6 28 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/global.cpp
 F 61 38 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsWorld.h
-F 75 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
+F 16 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkRigidBody.h
 F 23 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkPhysicsTypes.h
 F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Tools/Basket.h
 F 0 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Tools/Basket.cpp
 F 25 55 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Tools/Stone.h
 F 68 25 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Player/Tools/Stone.cpp
+F 165 72 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.h
+F 12 17 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/global.h
+F 332 41 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKPhysics/include/NKPhysics/NkParticules2D.h
+F 190 52 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/Tree/Tree.cpp
+F 7 33 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/world-actor/WorldActor.jenga
+F 57 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.h
+F 61 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasGuiApp.h
+F 281 69 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Kits/NKCanvas/include/NKCanvas/App/NkCanvasApp.h
+F 59 41 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Game/game.cpp
+F 23 0 0 0 0 E:/All Github/Github/NV 2/Projet-ANI-2053/Projet-ANI-2053.jenga

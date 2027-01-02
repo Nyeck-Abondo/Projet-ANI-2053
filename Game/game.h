@@ -6,6 +6,7 @@
 #include "NKThreading/NkThreadPool.h"
 #include "NKThreading/NkThread.h"
 #include "../world-actor/Lights/Light.h"
+#include "../world-actor/Player/Tools/Basket.h"
 
 namespace nkentseu {
 
@@ -22,10 +23,11 @@ namespace nkentseu {
             renderer::NkRenderTexture mLightmap;
             NkUnorderedMap<NkString, Light2D> mLights;
             renderer::NkTexture mtex;
+            Basket mBask;
             
             public:
 
-            MissionMangue() : mT1(-100) {
+            MissionMangue() : mT1(-100), mBask({700.f, 800.f}, {825.f, 800.f}) {
                 Config().height        =    1080;
                 Config().width         =    1920;
                 Config().resizable     =    false;

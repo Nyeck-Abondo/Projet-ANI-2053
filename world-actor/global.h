@@ -10,4 +10,4 @@
 //=================================================
 
 extern nkentseu::physics::NkPhysicsWorld PhyWorld;
-extern nkentseu::physics::NkParticules2D mParts2D;
+extern nkentseu::physics::NkParticules2D allParts2D, mParts2D;

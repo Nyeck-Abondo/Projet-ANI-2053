@@ -21,6 +21,11 @@ with workspace("Projet-ANI-2053"):
     
     with include("world-actor/WorldActor.jenga") :
         pass
+        
+    with include("Level/Level.jenga") :
+        pass
 
+    with include("Scene/Scene.jenga") :
+        pass
     with include("Game/Game.jenga"):
         pass

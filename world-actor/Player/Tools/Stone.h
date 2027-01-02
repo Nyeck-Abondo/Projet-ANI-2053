@@ -9,7 +9,7 @@
 #include "NKCanvas/Renderer/Core/NkVertexArray.h"
 #include "NKPhysics/NKPhysics.h"
 #include "NKLogger/NkLog.h"
-#include "../global.h"
+#include "../../global.h"
 
 namespace nkentseu {
     namespace game {

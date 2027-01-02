@@ -12,11 +12,13 @@ namespace nkentseu {
                 logger.Error("echec de creation de la lightmap");
                 return false;
             }
+            mBask.InitPhysicComponent();
             Light2D& lune = mLights["lune"];
             uint32 id = mLightmap.GetColorTextureGPUId();
             mtex.SetGPUId(id);
             return true;
         }
+        
         void MissionMangue::OnDraw(nkentseu::nkgui::NkGuiDrawList &dl) {
             const nkentseu::renderer::NkLayoutInfo& info = Layout();
             if (!mSplah.Termine()) {
@@ -40,6 +42,7 @@ namespace nkentseu {
             Light2D& ml1 = mLights["spot"];
 
             mT1.DrawTree(Target(), st, world);
+            mBask.Draw(Target());
             ml1.DrawLight(Target());
             Light2D::DrawLigthMap(Target(), mLightmap, mtex, mLights);
         }
@@ -55,11 +58,12 @@ namespace nkentseu {
             world.Translate(math::NkVec2f(0.5f * (float32)sz.x, (float32)sz.y - 40.f));
             world.Scale(math::NkVec2f(100.f, -100.f));
             renderer::NkRenderStates st(world);
-            NkVector<math::NkSegment> murs = mseg;          // votre rectangle
+            NkVector<math::NkSegment> murs = mseg;
             mPhysicThread.Start([&] (void*) {
                 PhyWorld.Step(deltaTime);
+                allParts2D.Pas(deltaTime,&PhyWorld);
                 for (const auto& s : mT1.GetTreeSegments()) {
-                    murs.PushBack({ st.transform.TransformPoint(s.points[0]),   // nom à adapter
+                    murs.PushBack({ st.transform.TransformPoint(s.points[0]),
                         st.transform.TransformPoint(s.points[1]) });
                 }
                 LightConfig& cfg = ml1.GetCfg();

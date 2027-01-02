@@ -6,13 +6,8 @@
 
 from Jenga import *
 
-with workspace("Level"):
-    configurations(['Debug', 'Release'])
-    targetoses([TargetOS.WINDOWS])
-    targetarchs([TargetArch.X86_64])
 
-
-    with project ("Level"):
+with project ("Level"):
             staticlib()
             cppcompiler("clang++")
             cppdialect("c++17")
@@ -20,6 +15,9 @@ with workspace("Level"):
             includedirs(".")
             files(["./**.cpp"])
             usenkcanvas()
+            usenkphysics()
+            
+            
     
     # Default toolchain (auto-detected)
     # usetoolchain("host-gcc")
